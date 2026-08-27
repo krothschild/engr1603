@@ -1,0 +1,2882 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>GSU Student Task, Interest & Profile Inventories</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css"
+    rel="stylesheet"
+    type="text/css"
+  />
+  <style>
+    @media print {
+      #mainContent { display: none !important; }
+      #printableSummary { display: block !important; }
+      body { background: white; }
+    }
+    #printableSummary { display: none; }
+  </style>
+</head>
+<body class="bg-base-200">
+<div id="mainContent" class="max-w-6xl mx-auto p-4 md:p-6 lg:p-8">
+  <header class="mb-4">
+    <h1 class="text-3xl font-bold mb-2">
+      Student Task, Interest & Profile Inventories
+    </h1>
+    <p class="text-base-content/80">
+      Use these inventories to explore the types of tasks that feel easier or more challenging,
+      your hobbies and interests, your interest in engineering domains and careers, your
+      learning style profile (ILS), and your personality profile (HEXACO-PI-R). When you are
+      finished, you can export your results, generate a printable summary, or submit them by
+      email to your instructor.
+    </p>
+  </header>
+
+  <section class="mb-6">
+    <div class="card bg-base-100 shadow">
+      <div class="card-body grid md:grid-cols-2 gap-4">
+        <div class="form-control">
+          <label class="label">
+            <span class="label-text font-semibold text-sm">Student Name</span>
+          </label>
+          <input id="studentName" type="text" class="input input-bordered input-sm"
+                 placeholder="First Last" />
+        </div>
+        <div class="form-control">
+          <label class="label">
+            <span class="label-text font-semibold text-sm">Panther ID</span>
+          </label>
+          <input id="studentPantherId" type="text" class="input input-bordered input-sm"
+                 placeholder="e.g., 002345678" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mb-4">
+    <div class="tabs tabs-boxed overflow-x-auto">
+      <button class="tab tab-active" data-tab-target="tabTasks">Task Inventory</button>
+      <button class="tab" data-tab-target="tabInterests">Hobbies & Interests</button>
+      <button class="tab" data-tab-target="tabDomains">Engineering Domains & Majors</button>
+      <button class="tab" data-tab-target="tabRoles">Engineering Careers & Roles</button>
+      <button class="tab" data-tab-target="tabILS">Inventory of Learning Styles (ILS)</button>
+      <button class="tab" data-tab-target="tabHEXACO">HEXACO-PI-R</button>
+    </div>
+  </div>
+
+  <main class="space-y-8">
+
+    <section id="tabTasks" class="tab-panel">
+      <div class="card bg-base-100 shadow">
+        <div class="card-body space-y-4">
+          <div>
+            <h2 class="card-title text-2xl mb-1">Task Inventory</h2>
+            <p>
+              For each task, choose whether it usually feels
+              <span class="font-semibold">Easy</span>,
+              <span class="font-semibold">Moderate</span>, or
+              <span class="font-semibold">Challenging</span>.
+            </p>
+          </div>
+
+          <div id="taskContainer" class="space-y-4">
+            </div>
+
+          <div class="flex flex-col md:flex-row gap-3 items-start md:items-center justify-between mt-2">
+            <button id="scoreTasksBtn" class="btn btn-primary">
+              Score Task Inventory
+            </button>
+            <div id="taskIncompleteWarning" class="alert alert-warning hidden max-w-xl">
+              <span id="taskIncompleteWarningText">
+                Some tasks are unanswered. The results are based only on the tasks you rated.
+              </span>
+            </div>
+          </div>
+
+          <div id="taskResultsSection" class="hidden mt-4 space-y-4">
+            <div>
+              <h3 class="text-xl font-semibold mb-1">Task Inventory Results</h3>
+              <p class="text-sm">
+                Higher scores suggest task types that currently feel easier and may relate to your strengths.
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="table table-zebra table-sm">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Score</th>
+                    <th>Max Possible</th>
+                    <th>Interpretation</th>
+                  </tr>
+                </thead>
+                <tbody id="taskResultsTableBody">
+                  </tbody>
+              </table>
+            </div>
+
+            <div id="taskSummaryBlock" class="alert alert-info">
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabInterests" class="tab-panel hidden">
+      <div class="card bg-base-100 shadow">
+        <div class="card-body space-y-4">
+          <div>
+            <h2 class="card-title text-2xl mb-1">Hobbies & Interests Inventory</h2>
+            <p>
+              For each item, choose whether it feels like
+              <span class="font-semibold">I enjoy this</span>,
+              <span class="font-semibold">I might enjoy this</span>, or
+              <span class="font-semibold">Not for me</span>.
+            </p>
+          </div>
+
+          <div id="interestContainer" class="space-y-4">
+            </div>
+
+          <div class="flex flex-col md:flex-row gap-3 items-start md:items-center justify-between mt-2">
+            <button id="scoreInterestsBtn" class="btn btn-success">
+              Score Interests Inventory
+            </button>
+            <div id="interestIncompleteWarning" class="alert alert-warning hidden max-w-xl">
+              <span id="interestIncompleteWarningText">
+                Some items are unanswered. The results are based only on the interests you rated.
+              </span>
+            </div>
+          </div>
+
+          <div id="interestResultsSection" class="hidden mt-4 space-y-4">
+            <div>
+              <h3 class="text-xl font-semibold mb-1">Interests Inventory Results</h3>
+              <p class="text-sm">
+                Higher scores suggest areas you may want to explore through courses, majors, or careers.
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="table table-zebra table-sm">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Score</th>
+                    <th>Max Possible</th>
+                    <th>Interpretation</th>
+                  </tr>
+                </thead>
+                <tbody id="interestResultsTableBody">
+                  </tbody>
+              </table>
+            </div>
+
+            <div id="interestSummaryBlock" class="alert alert-info">
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabDomains" class="tab-panel hidden">
+      <div class="card bg-base-100 shadow">
+        <div class="card-body space-y-4">
+          <div>
+            <h2 class="card-title text-2xl mb-1">Engineering Domains & Majors</h2>
+            <p>
+              For each engineering domain/major, indicate whether you are
+              <span class="font-semibold">Interested</span>,
+              <span class="font-semibold">Contemplating</span>, or
+              <span class="font-semibold">Not Interested</span>.
+            </p>
+          </div>
+
+          <div id="domainsContainer" class="space-y-3">
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabRoles" class="tab-panel hidden">
+      <div class="card bg-base-100 shadow">
+        <div class="card-body space-y-4">
+          <div>
+            <h2 class="card-title text-2xl mb-1">Engineering Careers & Roles</h2>
+            <p>
+              For each engineering career/role, indicate whether you are
+              <span class="font-semibold">Interested</span>,
+              <span class="font-semibold">Contemplating</span>, or
+              <span class="font-semibold">Not Interested</span>.
+            </p>
+          </div>
+
+          <div id="rolesContainer" class="space-y-3">
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabILS" class="tab-panel hidden">
+      <div class="card bg-base-100 shadow">
+        <div class="card-body space-y-4">
+          <div>
+            <h2 class="card-title text-2xl mb-1">Inventory of Learning Styles (ILS)</h2>
+            <p class="text-sm">
+              The ILS is associated with the Felder–Soloman Learning Styles framework (North Carolina State University).
+              For academic use at Georgia State University, take the inventory below or the official inventory externally and record your results below.
+            </p>
+            <p class="text-sm">
+              <span class="font-semibold">Official ILS link:</span>
+              <a href="https://learningstyles.webtools.ncsu.edu/" target="_blank" class="link link-primary">
+                https://learningstyles.webtools.ncsu.edu/
+              </a>
+            </p>
+            <p class="text-xs italic text-base-content/70">
+              You may also complete the items below to generate your ILS profile for use in this course. 
+              Please credit the original authors and North Carolina State University when using or reporting ILS results.
+            </p>
+          </div>
+
+          <div class="card bg-base-200">
+            <div class="card-body p-4 space-y-3">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+                <div>
+                  <h3 class="font-semibold text-sm">ILS 44-Item Questionnaire</h3>
+                  <p class="text-xs">
+                    For each item, choose option <span class="font-semibold">a</span> or <span class="font-semibold">b</span>.
+                    The inventory yields four dimensions:
+                    Active–Reflective, Sensing–Intuitive, Visual–Verbal, and Sequential–Global.
+                  </p>
+                </div>
+                <button id="scoreIlsBtn" type="button" class="btn btn-sm btn-primary">
+                  Score ILS
+                </button>
+              </div>
+
+              <div id="ilsItemsContainer"
+                  class="space-y-2 max-h-96 overflow-y-auto pr-1">
+                </div>
+
+              <p id="ilsScoreNote" class="text-xs text-base-content/70 mt-1 hidden">
+                Scores are based on the absolute difference between the number of “a” and “b” responses
+                for each dimension. Interpretation:
+                1–3 = fairly well balanced, 5–7 = moderate preference, 9–11 = strong preference.
+              </p>
+            </div>
+          </div>
+
+          <div class="card bg-base-200">
+            <div class="card-body p-4 space-y-3">
+              <h3 class="font-semibold text-sm mb-1">ILS Dimension Summary</h3>
+              <p class="text-xs mb-2">
+                These results are computed from your responses above. You can use them when reflecting 
+                on how you prefer to learn and study engineering.
+              </p>
+
+              <div class="overflow-x-auto">
+                <table class="table table-zebra table-xs">
+                  <thead>
+                    <tr>
+                      <th>Dimension</th>
+                      <th>Preferred Side</th>
+                      <th>Score</th>
+                      <th>Interpretation</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="font-semibold text-xs">Active – Reflective</td>
+                      <td id="ilsARSide" class="text-xs">–</td>
+                      <td id="ilsARScore" class="text-xs">–</td>
+                      <td id="ilsARInterp" class="text-xs">–</td>
+                    </tr>
+                    <tr>
+                      <td class="font-semibold text-xs">Sensing – Intuitive</td>
+                      <td id="ilsSISide" class="text-xs">–</td>
+                      <td id="ilsSIScore" class="text-xs">–</td>
+                      <td id="ilsSIInterp" class="text-xs">–</td>
+                    </tr>
+                    <tr>
+                      <td class="font-semibold text-xs">Visual – Verbal</td>
+                      <td id="ilsVVSide" class="text-xs">–</td>
+                      <td id="ilsVVScore" class="text-xs">–</td>
+                      <td id="ilsVVInterp" class="text-xs">–</td>
+                    </tr>
+                    <tr>
+                      <td class="font-semibold text-xs">Sequential – Global</td>
+                      <td id="ilsSGSide" class="text-xs">–</td>
+                      <td id="ilsSGScore" class="text-xs">–</td>
+                      <td id="ilsSGInterp" class="text-xs">–</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <input type="hidden" id="ilsExport_AR_side" />
+              <input type="hidden" id="ilsExport_AR_score" />
+              <input type="hidden" id="ilsExport_SI_side" />
+              <input type="hidden" id="ilsExport_SI_score" />
+              <input type="hidden" id="ilsExport_VV_side" />
+              <input type="hidden" id="ilsExport_VV_score" />
+              <input type="hidden" id="ilsExport_SG_side" />
+              <input type="hidden" id="ilsExport_SG_score" />
+
+              <p class="text-[0.7rem] text-base-content/60 mt-1">
+                In your JSON/CSV export, include only these summary values (preferred side and score for each dimension)
+                rather than the individual item responses.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <section id="tabHEXACO" class="tab-panel hidden">
+  <div class="card bg-base-100 shadow">
+    <div class="card-body space-y-4">
+      <div>
+        <h2 class="card-title text-2xl mb-1">HEXACO-PI-R</h2>
+        <p class="text-sm">
+          The HEXACO-PI-R is a personality inventory developed by Kibeom Lee and Michael C. Ashton.
+          For academic use at Georgia State University, take the inventory below or the official inventory externally and record your results below.
+        </p>
+        <p class="text-sm">
+          <span class="font-semibold">Official HEXACO link (University of Calgary):</span>
+          <a href="https://survey.ucalgary.ca/jfe/form/SV_0icFBjWwyHvJOfA"
+             target="_blank"
+             class="link link-primary">
+            https://survey.ucalgary.ca/jfe/form/SV_0icFBjWwyHvJOfA
+          </a>
+        </p>
+        <p class="text-xs italic text-base-content/70">
+          Please credit the original authors and the University of Calgary when using or reporting HEXACO results.
+        </p>
+      </div>
+
+      <p class="text-sm">
+        Use the questionnaire below to record your responses
+        (<span class="font-semibold">
+          1 = strongly disagree, 2 = disagree, 3 = neutral,
+          4 = agree, 5 = strongly agree
+        </span>).
+        Items with an <span class="italic">R</span> in the official key are reverse-scored
+        (5→1, 4→2, 3→3, 2→4, 1→5) before computing facet and factor scores. :contentReference[oaicite:1]{index=1}
+      </p>
+
+      <div class="card bg-base-200">
+        <div class="card-body p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-semibold text-sm">HEXACO-PI-R 100-Item Questionnaire</h3>
+              <p class="text-xs">
+                For each statement, choose the number that best matches how you see yourself.
+              </p>
+            </div>
+            <button id="scoreHexacoBtn" type="button" class="btn btn-sm btn-primary">
+              Score HEXACO from responses
+            </button>
+          </div>
+
+          <div id="hexacoItemsContainer"
+               class="space-y-2 max-h-96 overflow-y-auto pr-1">
+            </div>
+
+          <p id="hexacoScoreNote" class="text-xs text-base-content/70 mt-1 hidden">
+            Scores have been computed using the official 100-item scoring key:
+            facet scores are the mean of their items (after reverse scoring),
+            factor scores are the mean of all items for that factor.
+            The Altruism facet is interstitial and is not included in the six factor scores. :contentReference[oaicite:2]{index=2}
+          </p>
+        </div>
+      </div>
+
+      <p class="text-sm mt-2">
+        After scoring, your overall factor and facet scores will be populated below.
+        You may edit them if needed before exporting or printing.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="card bg-base-200">
+          <div class="card-body p-4 space-y-3 text-xs">
+            <h3 class="font-semibold text-sm">Honesty–Humility (H)</h3>
+            <div class="form-control max-w-xs">
+              <label class="label">
+                <span class="label-text text-xs">Main Score (H)</span>
+              </label>
+              <input id="hexH" type="number" step="0.01" min="0" max="5"
+                     class="input input-bordered input-xs" placeholder="e.g., 3.80" />
+            </div>
+            <p class="font-semibold mt-1 mb-1">Facet Scores</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Sincerity</span></label>
+                <input id="hexH_sincerity" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Fairness</span></label>
+                <input id="hexH_fairness" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Greed Avoidance</span></label>
+                <input id="hexH_greed" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Modesty</span></label>
+                <input id="hexH_modesty" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-base-200">
+          <div class="card-body p-4 space-y-3 text-xs">
+            <h3 class="font-semibold text-sm">Emotionality (E)</h3>
+            <div class="form-control max-w-xs">
+              <label class="label">
+                <span class="label-text text-xs">Main Score (E)</span>
+              </label>
+              <input id="hexE" type="number" step="0.01" min="0" max="5"
+                     class="input input-bordered input-xs" placeholder="e.g., 2.40" />
+            </div>
+            <p class="font-semibold mt-1 mb-1">Facet Scores</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Fearfulness</span></label>
+                <input id="hexE_fearfulness" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Anxiety</span></label>
+                <input id="hexE_anxiety" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Dependence</span></label>
+                <input id="hexE_dependence" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Sentimentality</span></label>
+                <input id="hexE_sentimentality" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-base-200">
+          <div class="card-body p-4 space-y-3 text-xs">
+            <h3 class="font-semibold text-sm">eXtraversion (X)</h3>
+            <div class="form-control max-w-xs">
+              <label class="label">
+                <span class="label-text text-xs">Main Score (X)</span>
+              </label>
+              <input id="hexX" type="number" step="0.01" min="0" max="5"
+                     class="input input-bordered input-xs" placeholder="e.g., 4.10" />
+            </div>
+            <p class="font-semibold mt-1 mb-1">Facet Scores</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Social Self-Esteem</span></label>
+                <input id="hexX_selfEsteem" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Social Boldness</span></label>
+                <input id="hexX_boldness" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Sociability</span></label>
+                <input id="hexX_sociability" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Liveliness</span></label>
+                <input id="hexX_liveliness" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-base-200">
+          <div class="card-body p-4 space-y-3 text-xs">
+            <h3 class="font-semibold text-sm">Agreeableness (A)</h3>
+            <div class="form-control max-w-xs">
+              <label class="label">
+                <span class="label-text text-xs">Main Score (A)</span>
+              </label>
+              <input id="hexA" type="number" step="0.01" min="0" max="5"
+                     class="input input-bordered input-xs" placeholder="e.g., 3.20" />
+            </div>
+            <p class="font-semibold mt-1 mb-1">Facet Scores</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Forgiveness</span></label>
+                <input id="hexA_forgiveness" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Gentleness</span></label>
+                <input id="hexA_gentleness" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Flexibility</span></label>
+                <input id="hexA_flexibility" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Patience</span></label>
+                <input id="hexA_patience" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-base-200">
+          <div class="card-body p-4 space-y-3 text-xs">
+            <h3 class="font-semibold text-sm">Conscientiousness (C)</h3>
+            <div class="form-control max-w-xs">
+              <label class="label">
+                <span class="label-text text-xs">Main Score (C)</span>
+              </label>
+              <input id="hexC" type="number" step="0.01" min="0" max="5"
+                     class="input input-bordered input-xs" placeholder="e.g., 4.50" />
+            </div>
+            <p class="font-semibold mt-1 mb-1">Facet Scores</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Organization</span></label>
+                <input id="hexC_organization" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Diligence</span></label>
+                <input id="hexC_diligence" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Perfectionism</span></label>
+                <input id="hexC_perfectionism" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Prudence</span></label>
+                <input id="hexC_prudence" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-base-200">
+          <div class="card-body p-4 space-y-3 text-xs">
+            <h3 class="font-semibold text-sm">Openness to Experience (O)</h3>
+            <div class="form-control max-w-xs">
+              <label class="label">
+                <span class="label-text text-xs">Main Score (O)</span>
+              </label>
+              <input id="hexO" type="number" step="0.01" min="0" max="5"
+                     class="input input-bordered input-xs" placeholder="e.g., 3.90" />
+            </div>
+            <p class="font-semibold mt-1 mb-1">Facet Scores</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Aesthetic Appreciation</span></label>
+                <input id="hexO_aesthetic" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Inquisitiveness</span></label>
+                <input id="hexO_inquisitive" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Creativity</span></label>
+                <input id="hexO_creativity" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+              <div class="form-control">
+                <label class="label"><span class="label-text text-xs">Unconventionality</span></label>
+                <input id="hexO_unconventionality" type="number" step="0.01" min="0" max="5"
+                       class="input input-bordered input-xs" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-control max-w-xs mt-2">
+        <label class="label">
+          <span class="label-text text-sm font-semibold">Altruism (interstitial facet)</span>
+        </label>
+        <input id="hexAltruism" type="number" step="0.01" min="0" max="5"
+               class="input input-bordered input-sm" placeholder="e.g., 3.50" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <section class="space-y-3 border-t border-base-300 pt-4">
+      <h2 class="text-xl font-semibold">Export & Submission Tools</h2>
+      <p class="text-sm">
+        Export your responses and scores, generate a printable summary, or submit your results
+        by email to your instructor.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <button id="exportJsonBtn" class="btn btn-sm btn-neutral">Export All Data as JSON</button>
+        <button id="exportCsvBtn" class="btn btn-sm btn-outline">Export All Data as CSV</button>
+        <button id="generateSummaryBtn" class="btn btn-sm btn-warning">Generate Printable Summary</button>
+        <button onclick="window.print()" class="btn btn-sm btn-accent">Print Summary</button>
+        <button id="submitEmailBtn" class="btn btn-sm btn-primary">Submit via Email to Instructor</button>
+      </div>
+      <p class="text-xs text-base-content/70">
+        The email submission button uses your device's email client and sends your data to
+        <span class="font-semibold">krothschild@gsu.edu</span>. If no email client opens, export your data
+        as JSON/CSV and upload it through iCollege or your instructor’s preferred system.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="mt-8 text-xs text-base-content/60">
+    © Student Task, Interest & Profile Inventories – Georgia State University (academic use).
+  </footer>
+</div>
+
+<section id="printableSummary" class="max-w-5xl mx-auto p-6">
+  <div class="border-b border-base-300 pb-3 mb-4">
+    <h1 class="text-2xl font-bold mb-2">Task, Interest & Profile Inventories – Summary</h1>
+    <div class="space-y-1 text-sm">
+      <div><span class="font-semibold">Name:</span> <span id="printName">___________________________</span></div>
+      <div><span class="font-semibold">Panther ID:</span> <span id="printPantherId">___________________________</span></div>
+      <div><span class="font-semibold">Date:</span> <span id="printDate">___________________________</span></div>
+    </div>
+  </div>
+  <div id="printableContent" class="space-y-6 text-sm">
+    </div>
+</section>
+
+<script>
+
+function collectIlsForExport() {
+  return {
+    ils_AR_side: document.getElementById("ilsExport_AR_side")?.value || "",
+    ils_AR_score: document.getElementById("ilsExport_AR_score")?.value || "",
+    ils_SI_side: document.getElementById("ilsExport_SI_side")?.value || "",
+    ils_SI_score: document.getElementById("ilsExport_SI_score")?.value || "",
+    ils_VV_side: document.getElementById("ilsExport_VV_side")?.value || "",
+    ils_VV_score: document.getElementById("ilsExport_VV_score")?.value || "",
+    ils_SG_side: document.getElementById("ilsExport_SG_side")?.value || "",
+    ils_SG_score: document.getElementById("ilsExport_SG_score")?.value || ""
+  };
+}
+// ---------- ILS QUESTIONNAIRE: ITEMS ----------
+const ilsItems = [
+  { num: 1, stem: "I understand something better after I", a: "try it out.", b: "think it through." },
+  { num: 2, stem: "I would rather be considered", a: "realistic.", b: "innovative." },
+  { num: 3, stem: "When I think about what I did yesterday, I am most likely to get", a: "a picture.", b: "words." },
+  { num: 4, stem: "I tend to", a: "understand details of a subject but may be fuzzy about its overall structure.", b: "understand the overall structure but may be fuzzy about details." },
+  { num: 5, stem: "When I am learning something new, it helps me to", a: "talk about it.", b: "think about it." },
+  { num: 6, stem: "If I were a teacher, I would rather teach a course", a: "that deals with facts and real life situations.", b: "that deals with ideas and theories." },
+  { num: 7, stem: "I prefer to get new information in", a: "pictures, diagrams, graphs, or maps.", b: "written directions or verbal information." },
+  { num: 8, stem: "Once I understand", a: "all the parts, I understand the whole thing.", b: "the whole thing, I see how the parts fit." },
+  { num: 9, stem: "In a study group working on difficult material, I am more likely to", a: "jump in and contribute ideas.", b: "sit back and listen." },
+  { num: 10, stem: "I find it easier", a: "to learn facts.", b: "to learn concepts." },
+  { num: 11, stem: "In a book with lots of pictures and charts, I am likely to", a: "look over the pictures and charts carefully.", b: "focus on the written text." },
+  { num: 12, stem: "When I solve math problems", a: "I usually work my way to the solutions one step at a time.", b: "I often just see the solutions but then have to struggle to figure out the steps to get to them." },
+  { num: 13, stem: "In classes I have taken", a: "I have usually gotten to know many of the students.", b: "I have rarely gotten to know many of the students." },
+  { num: 14, stem: "In reading nonfiction, I prefer", a: "something that teaches me new facts or tells me how to do something.", b: "something that gives me new ideas to think about." },
+  { num: 15, stem: "I like teachers", a: "who put a lot of diagrams on the board.", b: "who spend a lot of time explaining." },
+  { num: 16, stem: "When I’m analyzing a story or a novel", a: "I think of the incidents and try to put them together to figure out the themes.", b: "I just know what the themes are when I finish reading and then I have to go back and find the incidents that demonstrate them." },
+  { num: 17, stem: "When I start a homework problem, I am more likely to", a: "start working on the solution immediately.", b: "try to fully understand the problem first." },
+  { num: 18, stem: "I prefer the idea of", a: "certainty.", b: "theory." },
+  { num: 19, stem: "I remember best", a: "what I see.", b: "what I hear." },
+  { num: 20, stem: "It is more important to me that an instructor", a: "lay out the material in clear sequential steps.", b: "give me an overall picture and relate the material to other subjects." },
+  { num: 21, stem: "I prefer to study", a: "in a study group.", b: "alone." },
+  { num: 22, stem: "I am more likely to be considered", a: "careful about the details of my work.", b: "creative about how to do my work." },
+  { num: 23, stem: "When I get directions to a new place, I prefer", a: "a map.", b: "written instructions." },
+  { num: 24, stem: "I learn", a: "at a fairly regular pace. If I study hard, I’ll “get it.”", b: "in fits and starts. I’ll be totally confused and then suddenly it all “clicks.”" },
+  { num: 25, stem: "I would rather first", a: "try things out.", b: "think about how I’m going to do it." },
+  { num: 26, stem: "When I am reading for enjoyment, I like writers to", a: "clearly say what they mean.", b: "say things in creative, interesting ways." },
+  { num: 27, stem: "When I see a diagram or sketch in class, I am most likely to remember", a: "the picture.", b: "what the instructor said about it." },
+  { num: 28, stem: "When considering a body of information, I am more likely to", a: "focus on details and miss the big picture.", b: "try to understand the big picture before getting into the details." },
+  { num: 29, stem: "I more easily remember", a: "something I have done.", b: "something I have thought a lot about." },
+  { num: 30, stem: "When I have to perform a task, I prefer to", a: "master one way of doing it.", b: "come up with new ways of doing it." },
+  { num: 31, stem: "When someone is showing me data, I prefer", a: "charts or graphs.", b: "text summarizing the results." },
+  { num: 32, stem: "When writing a paper, I am more likely to", a: "work on the beginning and progress forward.", b: "work on different parts and then order them." },
+  { num: 33, stem: "When I have to work on a group project, I first want to", a: "have group brainstorming where everyone contributes ideas.", b: "brainstorm individually and then come together as a group." },
+  { num: 34, stem: "I consider it higher praise to call someone", a: "sensible.", b: "imaginative." },
+  { num: 35, stem: "When I meet people at a party, I am more likely to remember", a: "what they looked like.", b: "what they said about themselves." },
+  { num: 36, stem: "When I am learning a new subject, I prefer to", a: "stay focused on that subject, learning as much as I can.", b: "try to make connections between that subject and related subjects." },
+  { num: 37, stem: "I am more likely to be considered", a: "outgoing.", b: "reserved." },
+  { num: 38, stem: "I prefer courses that emphasize", a: "concrete material (facts, data).", b: "abstract material (concepts, theories)." },
+  { num: 39, stem: "For entertainment, I would rather", a: "watch television.", b: "read a book." },
+  { num: 40, stem: "Some teachers start their lectures with an outline of what they will cover. Such outlines are", a: "somewhat helpful to me.", b: "very helpful to me." },
+  { num: 41, stem: "The idea of doing homework in groups, with one grade for the entire group,", a: "appeals to me.", b: "does not appeal to me." },
+  { num: 42, stem: "When I am doing long calculations,", a: "I tend to repeat all my steps and check my work carefully.", b: "I find checking my work tiresome and have to force myself to do it." },
+  { num: 43, stem: "I tend to picture places I have been", a: "easily and fairly accurately.", b: "with difficulty and without much detail." },
+  { num: 44, stem: "When solving problems in a group, I would be more likely to", a: "think of the steps in the solution process.", b: "think of possible consequences or applications of the solution in a wide range of areas." }
+];
+
+// dimension mapping
+const ilsDimensionConfig = {
+  AR: { name: "Active – Reflective", first: "Active", second: "Reflective", items: [1,5,9,13,17,21,25,29,33,37,41] },
+  SI: { name: "Sensing – Intuitive", first: "Sensing", second: "Intuitive", items: [2,6,10,14,18,22,26,30,34,38,42] },
+  VV: { name: "Visual – Verbal",   first: "Visual",  second: "Verbal",    items: [3,7,11,15,19,23,27,31,35,39,43] },
+  SG: { name: "Sequential – Global", first: "Sequential", second: "Global", items: [4,8,12,16,20,24,28,32,36,40,44] }
+};
+
+function interpretIlsScore(diff) {
+  if (diff == null || diff === 0) return "No clear preference / insufficient data";
+  if (diff <= 3) return "Fairly well balanced";
+  if (diff <= 7) return "Moderate preference";
+  return "Strong preference";
+}
+
+function renderIlsItems() {
+  const container = document.getElementById("ilsItemsContainer");
+  if (!container) return;
+  container.innerHTML = "";
+  ilsItems.forEach(item => {
+    const wrapper = document.createElement("div");
+    wrapper.className =
+      "flex flex-col md:flex-row md:items-center md:justify-between gap-2 bg-base-100 rounded-lg p-2";
+    wrapper.innerHTML = `
+      <div class="text-xs md:text-sm">
+        <span class="font-semibold mr-1">${item.num}.</span>${item.stem}
+      </div>
+      <div class="flex flex-wrap gap-3 text-[0.7rem] md:text-xs">
+        <label class="flex items-center gap-1 cursor-pointer">
+          <input type="radio" name="ilsQ${item.num}" value="a" class="radio radio-2xs" />
+          a) ${item.a}
+        </label>
+        <label class="flex items-center gap-1 cursor-pointer">
+          <input type="radio" name="ilsQ${item.num}" value="b" class="radio radio-2xs" />
+          b) ${item.b}
+        </label>
+      </div>
+    `;
+    container.appendChild(wrapper);
+  });
+}
+
+/** Core logic for calculating and displaying ILS scores. */
+function processIlsScore(showWarning, showNote) {
+  const responses = {};
+  for (let i = 1; i <= 44; i++) {
+    const checked = document.querySelector(`input[name="ilsQ${i}"]:checked`);
+    if (checked) responses[i] = checked.value; // 'a' or 'b'
+  }
+
+  const answered = Object.keys(responses).length;
+  if (answered < 40 && showWarning) {
+    const proceed = confirm(
+      "You have left several ILS items unanswered. Scores will be based only on answered items. Continue?"
+    );
+    if (!proceed) return;
+  }
+
+  const results = {};
+
+  function computeDim(key, cfg) {
+    let countA = 0, countB = 0;
+    cfg.items.forEach(q => {
+      const r = responses[q];
+      if (r === "a") countA++;
+      else if (r === "b") countB++;
+    });
+    if (countA === 0 && countB === 0) {
+      results[key] = { side: "No data", score: null, interp: "No data" };
+      return;
+    }
+    const diff = Math.abs(countA - countB);
+    let side;
+    if (countA > countB) side = cfg.first;
+    else if (countB > countA) side = cfg.second;
+    else side = "Balanced";
+
+    const interp = side === "Balanced" ? "Fairly well balanced" : interpretIlsScore(diff);
+    results[key] = { side, score: diff, interp };
+  }
+
+  computeDim("AR", ilsDimensionConfig.AR);
+  computeDim("SI", ilsDimensionConfig.SI);
+  computeDim("VV", ilsDimensionConfig.VV);
+  computeDim("SG", ilsDimensionConfig.SG);
+
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val != null ? val : "–";
+  };
+
+  setText("ilsARSide", results.AR.side);
+  setText("ilsARScore", results.AR.score ?? "–");
+  setText("ilsARInterp", results.AR.interp);
+  setText("ilsSISide", results.SI.side);
+  setText("ilsSIScore", results.SI.score ?? "–");
+  setText("ilsSIInterp", results.SI.interp);
+  setText("ilsVVSide", results.VV.side);
+  setText("ilsVVScore", results.VV.score ?? "–");
+  setText("ilsVVInterp", results.VV.interp);
+  setText("ilsSGSide", results.SG.side);
+  setText("ilsSGScore", results.SG.score ?? "–");
+  setText("ilsSGInterp", results.SG.interp);
+
+  const note = document.getElementById("ilsScoreNote");
+  if (note) {
+    if (showNote) note.classList.remove("hidden");
+    else note.classList.add("hidden");
+  }
+
+  // Export fields (summary only)
+  const setHidden = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val != null ? String(val) : "";
+  };
+  setHidden("ilsExport_AR_side", results.AR.side);
+  setHidden("ilsExport_AR_score", results.AR.score);
+  setHidden("ilsExport_SI_side", results.SI.side);
+  setHidden("ilsExport_SI_score", results.SI.score);
+  setHidden("ilsExport_VV_side", results.VV.side);
+  setHidden("ilsExport_VV_score", results.VV.score);
+  setHidden("ilsExport_SG_side", results.SG.side);
+  setHidden("ilsExport_SG_score", results.SG.score);
+
+  window.ilsSummaryResults = results;
+}
+
+/** Manual scoring (shows warning/note) */
+function scoreIls() {
+  processIlsScore(true, true);
+}
+
+/** Quiet scoring (used on tab switch) */
+function scoreIlsQuiet() {
+  processIlsScore(false, false);
+}
+
+
+
+/**
+ * HEXACO questionnaire items (1–100), from the 100-item self-report form.
+ * Response scale: 1 = strongly disagree ... 5 = strongly agree.
+ */
+const hexacoItems = [
+  { num: 1, text: "I would be quite bored by a visit to an art gallery." },
+  { num: 2, text: "I clean my office or home quite frequently." },
+  { num: 3, text: "I rarely hold a grudge, even against people who have badly wronged me." },
+  { num: 4, text: "I feel reasonably satisfied with myself overall." },
+  { num: 5, text: "I would feel afraid if I had to travel in bad weather conditions." },
+  { num: 6, text: "If I want something from a person I dislike, I will act very nicely toward that person in order to get it." },
+  { num: 7, text: "I'm interested in learning about the history and politics of other countries." },
+  { num: 8, text: "When working, I often set ambitious goals for myself." },
+  { num: 9, text: "People sometimes tell me that I am too critical of others." },
+  { num:10, text: "I rarely express my opinions in group meetings." },
+  { num:11, text: "I sometimes can't help worrying about little things." },
+  { num:12, text: "If I knew that I could never get caught, I would be willing to steal a million dollars." },
+  { num:13, text: "I would like a job that requires following a routine rather than being creative." },
+  { num:14, text: "I often check my work over repeatedly to find any mistakes." },
+  { num:15, text: "People sometimes tell me that I'm too stubborn." },
+  { num:16, text: "I avoid making \"small talk\" with people." },
+  { num:17, text: "When I suffer from a painful experience, I need someone to make me feel comfortable." },
+  { num:18, text: "Having a lot of money is not especially important to me." },
+  { num:19, text: "I think that paying attention to radical ideas is a waste of time." },
+  { num:20, text: "I make decisions based on the feeling of the moment rather than on careful thought." },
+  { num:21, text: "People think of me as someone who has a quick temper." },
+  { num:22, text: "I am energetic nearly all the time." },
+  { num:23, text: "I feel like crying when I see other people crying." },
+  { num:24, text: "I am an ordinary person who is no better than others." },
+  { num:25, text: "I wouldn't spend my time reading a book of poetry." },
+  { num:26, text: "I plan ahead and organize things, to avoid scrambling at the last minute." },
+  { num:27, text: "My attitude toward people who have treated me badly is \"forgive and forget\"." },
+  { num:28, text: "I think that most people like some aspects of my personality." },
+  { num:29, text: "I don't mind doing jobs that involve dangerous work." },
+  { num:30, text: "I wouldn't use flattery to get a raise or promotion at work, even if I thought it would succeed." },
+  { num:31, text: "I enjoy looking at maps of different places." },
+  { num:32, text: "I often push myself very hard when trying to achieve a goal." },
+  { num:33, text: "I generally accept people's faults without complaining about them." },
+  { num:34, text: "In social situations, I'm usually the one who makes the first move." },
+  { num:35, text: "I worry a lot less than most people do." },
+  { num:36, text: "I would be tempted to buy stolen property if I were financially tight." },
+  { num:37, text: "I would enjoy creating a work of art, such as a novel, a song, or a painting." },
+  { num:38, text: "When working on something, I don't pay much attention to small details." },
+  { num:39, text: "I am usually quite flexible in my opinions when people disagree with me." },
+  { num:40, text: "I enjoy having lots of people around to talk with." },
+  { num:41, text: "I can handle difficult situations without needing emotional support from anyone else." },
+  { num:42, text: "I would like to live in a very expensive, high-class neighborhood." },
+  { num:43, text: "I like people who have unconventional views." },
+  { num:44, text: "I make a lot of mistakes because I don't think before I act." },
+  { num:45, text: "I rarely feel anger, even when people treat me quite badly." },
+  { num:46, text: "On most days, I feel cheerful and optimistic." },
+  { num:47, text: "When someone I know well is unhappy, I can almost feel that person's pain myself." },
+  { num:48, text: "I wouldn't want people to treat me as though I were superior to them." },
+  { num:49, text: "If I had the opportunity, I would like to attend a classical music concert." },
+  { num:50, text: "People often joke with me about the messiness of my room or desk." },
+  { num:51, text: "If someone has cheated me once, I will always feel suspicious of that person." },
+  { num:52, text: "I feel that I am an unpopular person." },
+  { num:53, text: "When it comes to physical danger, I am very fearful." },
+  { num:54, text: "If I want something from someone, I will laugh at that person's worst jokes." },
+  { num:55, text: "I would be very bored by a book about the history of science and technology." },
+  { num:56, text: "Often when I set a goal, I end up quitting without having reached it." },
+  { num:57, text: "I tend to be lenient in judging other people." },
+  { num:58, text: "When I'm in a group of people, I'm often the one who speaks on behalf of the group." },
+  { num:59, text: "I rarely, if ever, have trouble sleeping due to stress or anxiety." },
+  { num:60, text: "I would never accept a bribe, even if it were very large." },
+  { num:61, text: "People have often told me that I have a good imagination." },
+  { num:62, text: "I always try to be accurate in my work, even at the expense of time." },
+  { num:63, text: "When people tell me that I'm wrong, my first reaction is to argue with them." },
+  { num:64, text: "I prefer jobs that involve active social interaction to those that involve working alone." },
+  { num:65, text: "Whenever I feel worried about something, I want to share my concern with another person." },
+  { num:66, text: "I would like to be seen driving around in a very expensive car." },
+  { num:67, text: "I think of myself as a somewhat eccentric person." },
+  { num:68, text: "I don't allow my impulses to govern my behavior." },
+  { num:69, text: "Most people tend to get angry more quickly than I do." },
+  { num:70, text: "People often tell me that I should try to cheer up." },
+  { num:71, text: "I feel strong emotions when someone close to me is going away for a long time." },
+  { num:72, text: "I think that I am entitled to more respect than the average person is." },
+  { num:73, text: "Sometimes I like to just watch the wind as it blows through the trees." },
+  { num:74, text: "When working, I sometimes have difficulties due to being disorganized." },
+  { num:75, text: "I find it hard to fully forgive someone who has done something mean to me." },
+  { num:76, text: "I sometimes feel that I am a worthless person." },
+  { num:77, text: "Even in an emergency I wouldn't feel like panicking." },
+  { num:78, text: "I wouldn't pretend to like someone just to get that person to do favors for me." },
+  { num:79, text: "I've never really enjoyed looking through an encyclopedia." },
+  { num:80, text: "I do only the minimum amount of work needed to get by." },
+  { num:81, text: "Even when people make a lot of mistakes, I rarely say anything negative." },
+  { num:82, text: "I tend to feel quite self-conscious when speaking in front of a group of people." },
+  { num:83, text: "I get very anxious when waiting to hear about an important decision." },
+  { num:84, text: "I'd be tempted to use counterfeit money, if I were sure I could get away with it." },
+  { num:85, text: "I don't think of myself as the artistic or creative type." },
+  { num:86, text: "People often call me a perfectionist." },
+  { num:87, text: "I find it hard to compromise with people when I really think I'm right." },
+  { num:88, text: "The first thing that I always do in a new place is to make friends." },
+  { num:89, text: "I rarely discuss my problems with other people." },
+  { num:90, text: "I would get a lot of pleasure from owning expensive luxury goods." },
+  { num:91, text: "I find it boring to discuss philosophy." },
+  { num:92, text: "I prefer to do whatever comes to mind, rather than stick to a plan." },
+  { num:93, text: "I find it hard to keep my temper when people insult me." },
+  { num:94, text: "Most people are more upbeat and dynamic than I generally am." },
+  { num:95, text: "I remain unemotional even in situations where most people get very sentimental." },
+  { num:96, text: "I want people to know that I am an important person of high status." },
+  { num:97, text: "I have sympathy for people who are less fortunate than I am." },
+  { num:98, text: "I try to give generously to those in need." },
+  { num:99, text: "It wouldn't bother me to harm someone I didn't like." },
+  { num:100, text:"People see me as a hard-hearted person." }
+];
+
+/**
+ * Reverse-keyed items from the official 100-item scoring key.
+ * For these items, recode: 1↔5, 2↔4, 3→3. :contentReference[oaicite:3]{index=3}
+ */
+const hexacoReverseItems = new Set([
+  1, 6, 9, 10, 12, 13, 15, 16, 19, 20,
+  21, 25, 29, 35, 36, 38, 41, 42, 44, 50,
+  51, 52, 54, 55, 56, 59, 63, 66, 70, 72,
+  74, 75, 76, 77, 79, 80, 82, 84, 85, 87,
+  89, 90, 91, 92, 93, 94, 95, 96, 99, 100
+]);
+
+/**
+ * Facet configuration: which items load on each facet and factor. :contentReference[oaicite:4]{index=4}
+ */
+const hexacoFacetConfig = {
+  "Sincerity":              { factor: "Honesty-Humility",      items: [ 6, 30, 54, 78 ] },
+  "Fairness":               { factor: "Honesty-Humility",      items: [12, 36, 60, 84 ] },
+  "Greed-Avoidance":        { factor: "Honesty-Humility",      items: [18, 42, 66, 90 ] },
+  "Modesty":                { factor: "Honesty-Humility",      items: [24, 48, 72, 96 ] },
+
+  "Fearfulness":            { factor: "Emotionality",          items: [ 5, 29, 53, 77 ] },
+  "Anxiety":                { factor: "Emotionality",          items: [11, 35, 59, 83 ] },
+  "Dependence":             { factor: "Emotionality",          items: [17, 41, 65, 89 ] },
+  "Sentimentality":         { factor: "Emotionality",          items: [23, 47, 71, 95 ] },
+
+  "Social Self-Esteem":     { factor: "Extraversion",          items: [ 4, 28, 52, 76 ] },
+  "Social Boldness":        { factor: "Extraversion",          items: [10, 34, 58, 82 ] },
+  "Sociability":            { factor: "Extraversion",          items: [16, 40, 64, 88 ] },
+  "Liveliness":             { factor: "Extraversion",          items: [22, 46, 70, 94 ] },
+
+  "Forgiveness":            { factor: "Agreeableness",         items: [ 3, 27, 51, 75 ] },
+  "Gentleness":             { factor: "Agreeableness",         items: [ 9, 33, 57, 81 ] },
+  "Flexibility":            { factor: "Agreeableness",         items: [15, 39, 63, 87 ] },
+  "Patience":               { factor: "Agreeableness",         items: [21, 45, 69, 93 ] },
+
+  "Organization":           { factor: "Conscientiousness",     items: [ 2, 26, 50, 74 ] },
+  "Diligence":              { factor: "Conscientiousness",     items: [ 8, 32, 56, 80 ] },
+  "Perfectionism":          { factor: "Conscientiousness",     items: [14, 38, 62, 86 ] },
+  "Prudence":               { factor: "Conscientiousness",     items: [20, 44, 68, 92 ] },
+
+  "Aesthetic Appreciation": { factor: "Openness to Experience",items: [ 1, 25, 49, 73 ] },
+  "Inquisitiveness":        { factor: "Openness to Experience",items: [ 7, 31, 55, 79 ] },
+  "Creativity":             { factor: "Openness to Experience",items: [13, 37, 61, 85 ] },
+  "Unconventionality":      { factor: "Openness to Experience",items: [19, 43, 67, 91 ] },
+
+  "Altruism":               { factor: "Altruism",              items: [97, 98, 99, 100] }
+};
+
+const hexacoFactorMap = {
+  "Honesty-Humility":       ["Sincerity", "Fairness", "Greed-Avoidance", "Modesty"],
+  "Emotionality":           ["Fearfulness", "Anxiety", "Dependence", "Sentimentality"],
+  "Extraversion":           ["Social Self-Esteem", "Social Boldness", "Sociability", "Liveliness"],
+  "Agreeableness":          ["Forgiveness", "Gentleness", "Flexibility", "Patience"],
+  "Conscientiousness":      ["Organization", "Diligence", "Perfectionism", "Prudence"],
+  "Openness to Experience": ["Aesthetic Appreciation", "Inquisitiveness", "Creativity", "Unconventionality"],
+  "Altruism":               ["Altruism"] // interstitial
+};
+
+/** Render all 100 questionnaire items into the container using DaisyUI/Tailwind styling. */
+function renderHexacoItems() {
+  const container = document.getElementById("hexacoItemsContainer");
+  if (!container) return;
+  container.innerHTML = "";
+
+  hexacoItems.forEach(item => {
+    const wrapper = document.createElement("div");
+    wrapper.className =
+      "flex flex-col md:flex-row md:items-center md:justify-between gap-2 bg-base-100 rounded-lg p-2";
+
+    wrapper.innerHTML = `
+      <div class="text-xs md:text-sm">
+        <span class="font-semibold mr-1">${item.num}.</span>${item.text}
+      </div>
+      <div class="flex flex-wrap gap-2 text-[0.7rem] md:text-xs">
+        ${[1,2,3,4,5].map(v => `
+          <label class="flex items-center gap-1 cursor-pointer">
+            <input type="radio"
+                   name="hexQ${item.num}"
+                   value="${v}"
+                   class="radio radio-2xs" />
+            ${v}
+          </label>
+        `).join("")}
+      </div>
+    `;
+    container.appendChild(wrapper);
+  });
+}
+
+/** Reverse-score a single item if needed. */
+function hexacoScoreItem(itemNumber, rawValue) {
+  if (rawValue == null) return null;
+  const v = Number(rawValue);
+  if (!v || v < 1 || v > 5) return null;
+  return hexacoReverseItems.has(itemNumber) ? (6 - v) : v;
+}
+
+/** Core logic for computing hexaco scores */
+function processHexacoScores(showWarning, showNote) {
+  const responses = {};
+  for (let i = 1; i <= 100; i++) {
+    const checked = document.querySelector(`input[name="hexQ${i}"]:checked`);
+    if (checked) {
+      responses[i] = Number(checked.value);
+    }
+  }
+
+  if (Object.keys(responses).length < 80 && showWarning) {
+    // Not all items required, but warn if many missing.
+    if (!confirm("You have left a number of HEXACO items blank. Scores will be based only on answered items. Continue?")) {
+      return;
+    }
+  }
+
+  const facetScores = {};
+  for (const [facetName, cfg] of Object.entries(hexacoFacetConfig)) {
+    const scoredItems = cfg.items
+      .map(n => hexacoScoreItem(n, responses[n]))
+      .filter(v => v != null);
+    facetScores[facetName] =
+      scoredItems.length ? scoredItems.reduce((a, b) => a + b, 0) / scoredItems.length : null;
+  }
+
+  const factorScores = {};
+  for (const [factorName, facetList] of Object.entries(hexacoFactorMap)) {
+    const allItemScores = [];
+    facetList.forEach(facetName => {
+      const cfg = hexacoFacetConfig[facetName];
+      cfg.items.forEach(n => {
+        const v = hexacoScoreItem(n, responses[n]);
+        if (v != null) allItemScores.push(v);
+      });
+    });
+    factorScores[factorName] =
+      allItemScores.length ? allItemScores.reduce((a, b) => a + b, 0) / allItemScores.length : null;
+  }
+
+  // Populate factor main scores (H,E,X,A,C,O) and Altruism.
+  if (factorScores["Honesty-Humility"] != null)
+    document.getElementById("hexH").value = factorScores["Honesty-Humility"].toFixed(2);
+  if (factorScores["Emotionality"] != null)
+    document.getElementById("hexE").value = factorScores["Emotionality"].toFixed(2);
+  if (factorScores["Extraversion"] != null)
+    document.getElementById("hexX").value = factorScores["Extraversion"].toFixed(2);
+  if (factorScores["Agreeableness"] != null)
+    document.getElementById("hexA").value = factorScores["Agreeableness"].toFixed(2);
+  if (factorScores["Conscientiousness"] != null)
+    document.getElementById("hexC").value = factorScores["Conscientiousness"].toFixed(2);
+  if (factorScores["Openness to Experience"] != null)
+    document.getElementById("hexO").value = factorScores["Openness to Experience"].toFixed(2);
+  if (factorScores["Altruism"] != null)
+    document.getElementById("hexAltruism").value = factorScores["Altruism"].toFixed(2);
+
+  // Populate facet fields
+  const facetToInputId = {
+    "Sincerity":              "hexH_sincerity",
+    "Fairness":               "hexH_fairness",
+    "Greed-Avoidance":        "hexH_greed",
+    "Modesty":                "hexH_modesty",
+
+    "Fearfulness":            "hexE_fearfulness",
+    "Anxiety":                "hexE_anxiety",
+    "Dependence":             "hexE_dependence",
+    "Sentimentality":         "hexE_sentimentality",
+
+    "Social Self-Esteem":     "hexX_selfEsteem",
+    "Social Boldness":        "hexX_boldness",
+    "Sociability":            "hexX_sociability",
+    "Liveliness":             "hexX_liveliness",
+
+    "Forgiveness":            "hexA_forgiveness",
+    "Gentleness":             "hexA_gentleness",
+    "Flexibility":            "hexA_flexibility",
+    "Patience":               "hexA_patience",
+
+    "Organization":           "hexC_organization",
+    "Diligence":              "hexC_diligence",
+    "Perfectionism":          "hexC_perfectionism",
+    "Prudence":               "hexC_prudence",
+
+    "Aesthetic Appreciation": "hexO_aesthetic",
+    "Inquisitiveness":        "hexO_inquisitive",
+    "Creativity":             "hexO_creativity",
+    "Unconventionality":      "hexO_unconventionality",
+
+    "Altruism":               "hexAltruism"
+  };
+
+  for (const [facetName, score] of Object.entries(facetScores)) {
+    const id = facetToInputId[facetName];
+    if (!id) continue;
+    const el = document.getElementById(id);
+    if (el && score != null) {
+      el.value = score.toFixed(2);
+    }
+  }
+
+  const note = document.getElementById("hexacoScoreNote");
+  if (note) {
+    if (showNote) note.classList.remove("hidden");
+    else note.classList.add("hidden");
+  }
+}
+
+/** Manual scoring (shows warning/note) */
+function scoreHexacoFromResponses() {
+  processHexacoScores(true, true);
+}
+
+/** Quiet scoring (used on tab switch) */
+function scoreHexacoQuiet() {
+  processHexacoScores(false, false);
+}
+
+
+/** Hook everything up when the page is ready. */
+document.addEventListener("DOMContentLoaded", () => {
+  renderHexacoItems();
+  const btn = document.getElementById("scoreHexacoBtn");
+  if (btn) {
+    btn.addEventListener("click", scoreHexacoFromResponses);
+  }
+    renderIlsItems();
+  const ilsBtn = document.getElementById('scoreIlsBtn');
+  if (ilsBtn) ilsBtn.addEventListener('click', scoreIls);
+
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Tab behavior
+  const tabButtons = document.querySelectorAll('[data-tab-target]');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  // Track which tab is currently active so we can auto-score when leaving it
+  let currentTabId = null;
+
+  function autoScoreTab(tabId) {
+    if (!tabId) return;
+
+    // Use the *quiet* versions of the scoring functions to suppress warnings/dialogs on tab switch
+    if (tabId === 'tabTasks') {
+      scoreTasksQuiet();
+    } else if (tabId === 'tabInterests') {
+      scoreInterestsQuiet();
+    } else if (tabId === 'tabILS') {
+      scoreIlsQuiet();
+    } else if (tabId === 'tabHEXACO') {
+      scoreHexacoQuiet();
+    }
+    // No scoring needed for Domains/Roles tabs (they don’t have score buttons)
+  }
+
+  function setActiveTab(id) {
+    // If we are switching tabs (not just first load), auto-score the tab we’re leaving quietly
+    if (currentTabId && currentTabId !== id) {
+      autoScoreTab(currentTabId);
+    }
+
+    // Show/hide panels
+    panels.forEach(p => {
+      if (p.id === id) p.classList.remove('hidden');
+      else p.classList.add('hidden');
+    });
+
+    // Update tab button styles
+    tabButtons.forEach(btn => {
+      if (btn.dataset.tabTarget === id) btn.classList.add('tab-active');
+      else btn.classList.remove('tab-active');
+    });
+
+    // Remember the new current tab
+    currentTabId = id;
+  }
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => setActiveTab(btn.dataset.tabTarget));
+  });
+
+  // ... rest of your existing code (getStudentInfo, scoring, export, etc.) ...
+
+
+  function getStudentInfo() {
+    const name = document.getElementById('studentName').value.trim();
+    const pantherId = document.getElementById('studentPantherId').value.trim();
+    return { name, pantherId };
+  }
+
+  // DATA: Task categories
+  const taskCategories = [
+    {
+      code: "A",
+      name: "Analytical & Problem-Solving",
+      description: "Working with logic, patterns, and multi-step problems.",
+      items: [
+        "Solving multi-step math problems",
+        "Comparing two or more options and choosing the best one",
+        "Spotting patterns or trends in charts or graphs",
+        "Breaking a large problem into smaller steps",
+        "Estimating how long a task will take",
+        "Debugging a mistake in your work",
+        "Understanding cause-and-effect relationships",
+        "Applying rules or formulas to new situations",
+        "Checking work for accuracy",
+        "Thinking through “if-then” scenarios"
+      ]
+    },
+    {
+      code: "B",
+      name: "Reading, Writing & Verbal",
+      description: "Working with language, reading, and communication.",
+      items: [
+        "Reading long passages and understanding the main idea",
+        "Following written directions",
+        "Summarizing information in your own words",
+        "Taking good notes during lectures",
+        "Writing clear paragraphs to explain your thinking",
+        "Editing written work for mistakes",
+        "Giving a short presentation",
+        "Asking good questions during class",
+        "Explaining how something works",
+        "Learning new vocabulary from context"
+      ]
+    },
+    {
+      code: "C",
+      name: "Hands-On, Mechanical & Technical",
+      description: "Working with tools, equipment, and physical systems.",
+      items: [
+        "Building or assembling something using instructions",
+        "Fixing small mechanical problems",
+        "Using tools safely and correctly",
+        "Drawing a simple diagram of a process or machine",
+        "Understanding how parts fit together in a system",
+        "Learning how equipment works by experimenting",
+        "Setting up and using computer hardware",
+        "Troubleshooting technology issues",
+        "Measuring or cutting materials accurately",
+        "Following lab procedures step by step"
+      ]
+    },
+    {
+      code: "D",
+      name: "Organizational & Planning",
+      description: "Managing time, materials, and priorities.",
+      items: [
+        "Keeping track of assignments and deadlines",
+        "Planning study time effectively",
+        "Organizing materials or data in a clear way",
+        "Prioritizing tasks when time is limited",
+        "Responding to unexpected changes in plans",
+        "Sticking to a schedule",
+        "Breaking big projects into smaller milestones",
+        "Managing multiple responsibilities at once",
+        "Creating checklists for tasks",
+        "Preparing for exams ahead of time"
+      ]
+    },
+    {
+      code: "E",
+      name: "Creativity & Design",
+      description: "Generating ideas and designing solutions.",
+      items: [
+        "Brainstorming many ideas for a project",
+        "Designing posters, slides, or visual layouts",
+        "Coming up with creative solutions to problems",
+        "Imagining how something could be improved",
+        "Writing stories or creative descriptions",
+        "Drawing or sketching ideas",
+        "Creating something new from basic materials",
+        "Thinking of different ways to explain something",
+        "Using digital tools to make designs",
+        "Improving existing designs or processes"
+      ]
+    },
+    {
+      code: "F",
+      name: "Social, Leadership & Collaboration",
+      description: "Working with and supporting other people.",
+      items: [
+        "Working well in a team",
+        "Taking the lead when needed",
+        "Helping others stay on task",
+        "Listening actively during discussions",
+        "Resolving conflicts in a calm way",
+        "Motivating others to contribute",
+        "Communicating respectfully in a group",
+        "Asking for help when needed",
+        "Offering constructive feedback",
+        "Teaching someone how to do something"
+      ]
+    },
+    {
+      code: "G",
+      name: "Personal Management & Learning",
+      description: "Managing your own learning, focus, and emotions.",
+      items: [
+        "Staying focused during long tasks",
+        "Staying calm when something is frustrating",
+        "Learning new skills quickly",
+        "Trying again after making a mistake",
+        "Following routines without reminders",
+        "Managing stress during busy times",
+        "Working independently without supervision",
+        "Handling criticism in a healthy way",
+        "Remembering important details",
+        "Working carefully rather than rushing"
+      ]
+    },
+    {
+      code: "H",
+      name: "Digital & Information Tasks",
+      description: "Using digital tools and information effectively.",
+      items: [
+        "Using search tools to find reliable information",
+        "Creating spreadsheets",
+        "Using presentation software",
+        "Learning new apps or tools on your own",
+        "Organizing digital files or folders",
+        "Analyzing data in charts or tables",
+        "Using online collaboration tools",
+        "Understanding basic coding concepts",
+        "Staying safe and responsible online",
+        "Evaluating the credibility of online sources"
+      ]
+    }
+  ];
+
+  // DATA: Interest categories
+  const interestCategories = [
+    {
+      code: "A",
+      name: "STEM & Technical Interests",
+      description: "Interests in building, experimenting, coding, and technical topics.",
+      items: [
+        "Building things from kits (e.g., LEGO, models)",
+        "Taking apart devices to see how they work",
+        "Coding or experimenting with simple programs",
+        "Playing with robots or electronics kits",
+        "Watching engineering or science videos",
+        "Designing simple machines or inventions",
+        "Learning about space or astronomy",
+        "Working on cars or bicycles",
+        "Experimenting with home science projects",
+        "Exploring math puzzles or logic problems"
+      ]
+    },
+    {
+      code: "B",
+      name: "Creative & Design Interests",
+      description: "Interests in visual design, art, writing, and creative expression.",
+      items: [
+        "Drawing, sketching, or digital art",
+        "Graphic design or layout design",
+        "Photography or video creation",
+        "Writing stories or poetry",
+        "Creative journaling",
+        "Theater or performance",
+        "Designing clothes or accessories",
+        "Making crafts or DIY projects",
+        "Architecture or building design",
+        "Music composition or instrument playing"
+      ]
+    },
+    {
+      code: "C",
+      name: "Nature & Outdoor Interests",
+      description: "Interests in nature, animals, and outdoor activities.",
+      items: [
+        "Hiking or nature walks",
+        "Gardening or plant care",
+        "Camping or outdoor adventures",
+        "Bird-watching or wildlife study",
+        "Caring for animals",
+        "Fishing or outdoor skills",
+        "Weather and climate observation",
+        "Environmental activism",
+        "Park or trail volunteering",
+        "Studying ecosystems or biology"
+      ]
+    },
+    {
+      code: "D",
+      name: "Social, Community & Leadership Interests",
+      description: "Interests in helping others, leading, and community involvement.",
+      items: [
+        "Helping people solve problems",
+        "Tutoring or mentoring younger students",
+        "Participating in clubs or organizations",
+        "Public speaking or debate",
+        "Volunteering in the community",
+        "Planning events or activities",
+        "Student government",
+        "Career exploration or job shadowing",
+        "Running small group discussions",
+        "Leadership training programs"
+      ]
+    },
+    {
+      code: "E",
+      name: "Sports, Health & Movement Interests",
+      description: "Interests in physical activity, sports, and wellness.",
+      items: [
+        "Individual sports (e.g., running, swimming)",
+        "Team sports (e.g., soccer, basketball)",
+        "Fitness training or strength workouts",
+        "Dance or cheer",
+        "Martial arts",
+        "Yoga or mindfulness practices",
+        "Learning about nutrition",
+        "Physical challenges or obstacle courses",
+        "Coaching or referee work",
+        "Studying human anatomy or physiology"
+      ]
+    },
+    {
+      code: "F",
+      name: "Technology, Gaming & Digital Interests",
+      description: "Interests in gaming, digital tools, and emerging tech.",
+      items: [
+        "Video gaming",
+        "Game design or modding",
+        "Virtual reality experiences",
+        "Learning about computer hardware",
+        "Following tech news",
+        "Online content creation (YouTube, TikTok)",
+        "Social media aesthetics or branding",
+        "Coding challenges or hackathons",
+        "3D printing or CAD modeling",
+        "Building websites or apps"
+      ]
+    },
+    {
+      code: "G",
+      name: "Academic & Intellectual Interests",
+      description: "Interests in ideas, reading, and academic subjects.",
+      items: [
+        "Reading fiction",
+        "Reading nonfiction or biographies",
+        "Researching topics independently",
+        "History or world cultures",
+        "Political science or public policy",
+        "Psychology or understanding human behavior",
+        "Economics or finance",
+        "Philosophy or big-question discussions",
+        "Math competitions",
+        "Learning new languages"
+      ]
+    },
+    {
+      code: "H",
+      name: "Practical & Career-Oriented Interests",
+      description: "Interests in real-world work, business, and applied skills.",
+      items: [
+        "Entrepreneurship or starting a business",
+        "Working with tools or machinery",
+        "Hospitality or culinary activities",
+        "Health professions exploration",
+        "Law and justice topics",
+        "Child development or education",
+        "Real estate or property design",
+        "Media and communications",
+        "Aviation or aircraft mechanics",
+        "Supply chain or logistics"
+      ]
+    },
+    {
+      code: "I",
+      name: "Miscellaneous Personal Interests",
+      description: "Interests in personal hobbies, puzzles, and lifestyle topics.",
+      items: [
+        "Collecting (cards, coins, artifacts)",
+        "Puzzles, crosswords, or brain teasers",
+        "Scrapbooking or memory-keeping",
+        "Fashion and styling",
+        "Travel and learning about new places",
+        "Podcast listening",
+        "Financial planning or budgeting",
+        "Board gaming or strategy games",
+        "World-building (fantasy, sci-fi, roleplay)",
+        "Cooking or baking projects"
+      ]
+    }
+  ];
+
+  // Engineering domains and roles
+  const engineeringDomains = [
+    { name: "Electrical Engineering", description: "Focuses on analog systems, such as power grids, signal amplifiers, and electromagnetic systems." },
+    { name: "Computer Engineering", description: "Bridges hardware and software, with a focus on digital systems, embedded processors, and system-on-chip design." },
+    { name: "Software Engineering", description: "Concentrates on computational systems, algorithmic logic, and software architecture." },
+    { name: "Industrial Engineering", description: "Optimizes productivity and efficiency in manufacturing and service operations." },
+    { name: "Systems Engineering", description: "Coordinates complex, multidisciplinary systems and life cycles from concept to retirement." },
+    { name: "Engineering and Public Policy", description: "Integrates technical knowledge with economics, law, and ethics to inform governance and decision-making." },
+    { name: "Mechanical Engineering", description: "Serves as a broad base, covering general-purpose mechanical systems." },
+    { name: "Transportation Engineering", description: "Focuses on systems that move people and goods, emphasizing traffic flow, infrastructure, and safety." },
+    { name: "Automotive Engineering", description: "Applies mechanical principles to the unique needs of ground vehicles, including propulsion and emissions." },
+    { name: "Aerospace Engineering", description: "Extends mechanical principles to flight and space systems, involving aerodynamics and spacecraft technologies." },
+    { name: "Civil Engineering", description: "Addresses the design and construction of infrastructure like roads, bridges, and water distribution." },
+    { name: "Architectural Engineering", description: "Integrates building systems, such as structural, HVAC, lighting, and electrical, into architectural design." },
+    { name: "Surveying Engineering", description: "Provides foundational spatial data necessary for infrastructure planning and legal documentation." },
+    { name: "Structural Engineering", description: "Specializes in the analysis and design of load-bearing components such as beams, columns, and foundations." },
+    { name: "Geotechnical Engineering", description: "Investigates and models soil and rock behavior beneath structures to ensure safe construction." },
+    { name: "Environmental Engineering", description: "Targets pollution control and public health through air, water, and waste treatment systems." },
+    { name: "Water Resources Engineering", description: "Centers on the sustainable supply and distribution of water." },
+    { name: "Agricultural Engineering", description: "Applies mechanical and environmental tools to food production and land management." },
+    { name: "Marine Engineering", description: "Focuses on systems operating at the ocean-land interface and on ships, such as engines and propulsion." },
+    { name: "Ocean Engineering", description: "Deals with deep-sea technologies and subsurface structures like underwater vehicles and pipelines." },
+    { name: "Petroleum Engineering", description: "Extracts oil and natural gas and supports the production of petrochemicals." },
+    { name: "Nuclear Engineering", description: "Utilizes nuclear fission to generate electricity and produce medical isotopes." },
+    { name: "Solar Engineering", description: "Captures solar energy and converts it into electricity or thermal energy." },
+    { name: "Chemical Engineering", description: "Designs large-scale processes that transform raw materials into valuable products like fuels and pharmaceuticals." },
+    { name: "Materials Science & Engineering", description: "Develops new materials or enhances existing ones for improved properties like strength or conductivity." },
+    { name: "Mining and Mineral Engineering", description: "Extracts raw materials from the Earth, including metals, rare earth elements, and industrial minerals." },
+    { name: "Biomedical Engineering", description: "Covers medical devices, diagnostics, imaging, and interfaces with biology and clinical practice." },
+    { name: "Biomechanical Engineering", description: "Focuses on physical forces in the human body and the mechanics of movement." },
+    { name: "Biomolecular Engineering", description: "Operates at the molecular level to engineer cells, proteins, and biological pathways." }
+  ];
+
+  const engineeringRoles = [
+    { name: "Sales Engineer", description: "Translates technical features into customer value and supports sales teams during client acquisition." },
+    { name: "Application Engineer", description: "Tailors and configures solutions post-sale to meet user-specific technical needs." },
+    { name: "Field Engineer", description: "Works onsite to install, repair, or maintain systems in real-world settings." },
+    { name: "Support Engineer", description: "Responds to issues and provides ongoing technical assistance after deployment." },
+    { name: "Design Engineer", description: "Develops initial product concepts and technical drawings." },
+    { name: "Product Engineer", description: "Optimizes prototypes for performance, cost, and manufacturability." },
+    { name: "Manufacturing Engineer", description: "Implements and improves production systems, emphasizing efficiency and scalability." },
+    { name: "Process Engineer", description: "Designs, controls, and refines workflows used in production to ensure quality and efficiency." },
+    { name: "Test Engineer", description: "Plans and executes structured tests to verify product performance and functionality." },
+    { name: "Quality Engineer", description: "Prevents defects and ensures production processes meet standards and regulations." },
+    { name: "Reliability Engineer", description: "Focuses on long-term system performance and maintenance strategies to reduce failure rates." },
+    { name: "Data Engineer", description: "Develops systems for gathering, cleaning, and organizing data for use in analytics and AI." },
+    { name: "Machine Learning Engineer", description: "Builds and deploys models that learn from data to make predictions or automate decisions." },
+    { name: "AI/Prompt Engineer", description: "Designs interactions with language models and generative AI, focusing on outcomes through input structuring." },
+    { name: "Cloud Engineer", description: "Creates and manages scalable computing environments on cloud platforms." },
+    { name: "Cybersecurity Engineer", description: "Protects digital systems from intrusion, data theft, and system disruption." },
+    { name: "Information Systems Engineer", description: "Oversees integration and operation of enterprise-wide digital systems and IT infrastructure." },
+    { name: "Human Factors Engineer", description: "Designs systems optimized for human cognition and decision-making in complex environments." },
+    { name: "Ergonomics Engineer", description: "Adapts tools and workspaces to reduce strain and improve comfort and safety." },
+    { name: "Rehabilitation Engineer", description: "Customizes assistive technologies to help individuals with disabilities achieve independence." },
+    { name: "Disaster Relief Engineer", description: "Provides fast, adaptable technical solutions during emergencies and helps communities recover." },
+    { name: "Humanitarian Engineer", description: "Co-develops sustainable infrastructure with underserved populations using locally appropriate technology." },
+    { name: "Sustainable Design Engineer", description: "Designs systems and products that minimize environmental impact through eco-conscious innovation." },
+    { name: "Engineering Educator", description: "Teaches engineering principles to students or professionals, shaping future generations." }
+  ];
+
+  // Render Task Inventory
+  const taskContainer = document.getElementById('taskContainer');
+  let taskIndex = 0;
+  taskCategories.forEach(cat => {
+    const card = document.createElement('div');
+    card.className = 'card bg-base-200';
+    const body = document.createElement('div');
+    body.className = 'card-body p-4 space-y-3';
+
+    body.innerHTML = `
+      <div>
+        <h3 class="font-semibold text-base">${cat.code}. ${cat.name}</h3>
+        <p class="text-xs text-base-content/70">${cat.description}</p>
+      </div>
+    `;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'space-y-2';
+
+    cat.items.forEach(text => {
+      const idBase = 'task-' + taskIndex;
+      const row = document.createElement('div');
+      row.className = 'flex flex-col md:flex-row md:items-center md:justify-between gap-2 bg-base-100 rounded-lg p-2';
+      row.dataset.categoryCode = cat.code;
+      row.dataset.categoryName = cat.name;
+      row.dataset.itemText = text;
+      row.dataset.itemIndex = String(taskIndex);
+
+      row.innerHTML = `
+        <div class="text-sm">
+          <span class="font-semibold mr-1">${taskIndex + 1}.</span>${text}
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs md:text-sm">
+          <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="3" class="radio radio-xs" />Easy</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="2" class="radio radio-xs" />Moderate</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="1" class="radio radio-xs" />Challenging</label>
+        </div>
+      `;
+      wrapper.appendChild(row);
+      taskIndex++;
+    });
+
+    body.appendChild(wrapper);
+    card.appendChild(body);
+    taskContainer.appendChild(card);
+  });
+
+  // Render Interest Inventory
+  const interestContainer = document.getElementById('interestContainer');
+  let interestIndex = 0;
+  interestCategories.forEach(cat => {
+    const card = document.createElement('div');
+    card.className = 'card bg-base-200';
+    const body = document.createElement('div');
+    body.className = 'card-body p-4 space-y-3';
+
+    body.innerHTML = `
+      <div>
+        <h3 class="font-semibold text-base">${cat.code}. ${cat.name}</h3>
+        <p class="text-xs text-base-content/70">${cat.description}</p>
+      </div>
+    `;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'space-y-2';
+
+    cat.items.forEach(text => {
+      const idBase = 'interest-' + interestIndex;
+      const row = document.createElement('div');
+      row.className = 'flex flex-col md:flex-row md:items-center md:justify-between gap-2 bg-base-100 rounded-lg p-2';
+      row.dataset.categoryCode = cat.code;
+      row.dataset.categoryName = cat.name;
+      row.dataset.itemText = text;
+      row.dataset.itemIndex = String(interestIndex);
+
+      row.innerHTML = `
+        <div class="text-sm">
+          <span class="font-semibold mr-1">${interestIndex + 1}.</span>${text}
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs md:text-sm">
+          <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="3" class="radio radio-xs" />I enjoy this</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="2" class="radio radio-xs" />I might enjoy this</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="1" class="radio radio-xs" />Not for me</label>
+        </div>
+      `;
+      wrapper.appendChild(row);
+      interestIndex++;
+    });
+
+    body.appendChild(wrapper);
+    card.appendChild(body);
+    interestContainer.appendChild(card);
+  });
+
+  // Render Domains
+  const domainsContainer = document.getElementById('domainsContainer');
+  engineeringDomains.forEach((d, idx) => {
+    const row = document.createElement('div');
+    row.className = 'flex flex-col md:flex-row md:items-center md:justify-between gap-2 bg-base-100 rounded-lg p-3';
+    row.dataset.index = String(idx);
+    row.dataset.name = d.name;
+    row.dataset.description = d.description;
+
+    const idBase = 'domain-' + idx;
+
+    row.innerHTML = `
+      <div>
+        <div class="font-semibold text-sm">${d.name}</div>
+        <div class="text-xs text-base-content/70">${d.description}</div>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs md:text-sm">
+        <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="3" class="radio radio-xs" />Interested</label>
+        <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="2" class="radio radio-xs" />Contemplating</label>
+        <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="1" class="radio radio-xs" />Not Interested</label>
+      </div>
+    `;
+    domainsContainer.appendChild(row);
+  });
+
+  // Render Roles
+  const rolesContainer = document.getElementById('rolesContainer');
+  engineeringRoles.forEach((r, idx) => {
+    const row = document.createElement('div');
+    row.className = 'flex flex-col md:flex-row md:items-center md:justify-between gap-2 bg-base-100 rounded-lg p-3';
+    row.dataset.index = String(idx);
+    row.dataset.name = r.name;
+    row.dataset.description = r.description;
+
+    const idBase = 'role-' + idx;
+
+    row.innerHTML = `
+      <div>
+        <div class="font-semibold text-sm">${r.name}</div>
+        <div class="text-xs text-base-content/70">${r.description}</div>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs md:text-sm">
+        <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="3" class="radio radio-xs" />Interested</label>
+        <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="2" class="radio radio-xs" />Contemplating</label>
+        <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="${idBase}" value="1" class="radio radio-xs" />Not Interested</label>
+      </div>
+    `;
+    rolesContainer.appendChild(row);
+  });
+
+  // Scoring helpers
+  function interpretTaskCategory(score, maxScore) {
+    const ratio = maxScore === 0 ? 0 : score / maxScore;
+    if (ratio >= 0.8) return "High Strength Area";
+    if (ratio >= 0.6) return "Developing Strength Area";
+    return "Growth Opportunity Area";
+  }
+
+  function interpretInterestCategory(score, maxScore) {
+    const ratio = maxScore === 0 ? 0 : score / maxScore;
+    if (ratio >= 0.8) return "Strong Interest Area";
+    if (ratio >= 0.6) return "Possible Interest Area";
+    return "Lower Interest Area";
+  }
+
+  let lastTaskRows = null;
+  let lastTaskTop = null;
+  let lastInterestRows = null;
+  let lastInterestTop = null;
+
+  // Shared Task Scoring Logic
+  function processTaskScore(isManualClick) {
+    const wrappers = taskContainer.querySelectorAll('[data-item-index]');
+    const totals = {};
+    const counts = {};
+    taskCategories.forEach(cat => {
+      totals[cat.code] = 0;
+      counts[cat.code] = 0;
+    });
+
+    let unanswered = 0;
+    wrappers.forEach(w => {
+      const idx = w.dataset.itemIndex;
+      const catCode = w.dataset.categoryCode;
+      const name = 'task-' + idx;
+      const selected = document.querySelector('input[name="' + name + '"]:checked');
+      if (selected) {
+        const value = parseInt(selected.value, 10);
+        totals[catCode] += value;
+        counts[catCode] += 1;
+      } else {
+        unanswered++;
+      }
+    });
+
+    if (isManualClick) {
+      if (unanswered > 0) {
+        taskIncompleteWarning.classList.remove('hidden');
+        taskIncompleteWarningText.textContent =
+          'Some tasks (' + unanswered + ') were left unanswered. The results are based only on the tasks you rated.';
+      } else {
+        taskIncompleteWarning.classList.add('hidden');
+      }
+    } else { // Quiet mode
+      taskIncompleteWarning.classList.add('hidden');
+    }
+
+    const rows = [];
+    taskResultsTableBody.innerHTML = '';
+    taskCategories.forEach(cat => {
+      const answered = counts[cat.code];
+      const maxScore = 3 * cat.items.length;
+      if (answered === 0) {
+        rows.push({ cat, score: 0, maxScore, interpretation: 'Not enough responses to score this category' });
+      } else {
+        const score = totals[cat.code];
+        const interpretation = interpretTaskCategory(score, maxScore);
+        rows.push({ cat, score, maxScore, interpretation });
+      }
+    });
+
+    const sorted = rows.filter(r => r.score > 0).slice()
+      .sort((a, b) => (b.score / b.maxScore) - (a.score / a.maxScore));
+    const top = sorted.slice(0, 3);
+
+    rows.forEach(r => {
+      const tr = document.createElement('tr');
+      const badgeClass =
+        r.interpretation.startsWith('High') ? 'badge badge-success badge-sm' :
+        r.interpretation.startsWith('Developing') ? 'badge badge-info badge-sm' :
+        r.interpretation.startsWith('Growth') ? 'badge badge-warning badge-sm' :
+        'badge badge-ghost badge-sm';
+      tr.innerHTML = `
+        <td>
+          <div class="font-semibold text-xs">${r.cat.code}. ${r.cat.name}</div>
+          <div class="text-[0.65rem] text-base-content/70">${r.cat.description}</div>
+        </td>
+        <td>${r.score}</td>
+        <td>${r.maxScore}</td>
+        <td><span class="${badgeClass}">${r.interpretation}</span></td>
+      `;
+      taskResultsTableBody.appendChild(tr);
+    });
+
+    if (top.length > 0) {
+      const listItems = top.map(r =>
+        '<li><span class="font-semibold">' + r.cat.code + '. ' + r.cat.name +
+        '</span> – often feels more comfortable or natural for you.</li>'
+      ).join('');
+      taskSummaryBlock.innerHTML = `
+        <div>
+          <div class="font-semibold mb-1">Task Strengths & Reflection</div>
+          <p class="text-sm mb-2">
+            Your highest scoring categories may point to tasks that you currently find easier.
+            These can be useful clues when thinking about majors, course choices, and possible careers.
+          </p>
+          <ul class="list-disc list-inside text-sm mb-2">
+            ${listItems}
+          </ul>
+          <p class="text-sm">
+            Reflection prompt: Which categories do you want to build on as strengths, and which “growth opportunity”
+            areas would you like to improve during college?
+          </p>
+        </div>
+      `;
+    } else {
+      taskSummaryBlock.innerHTML = `
+        <div>
+          <div class="font-semibold mb-1">Task Strengths & Reflection</div>
+          <p class="text-sm">
+            There were not enough responses to calculate a clear profile. Please rate more tasks and score again.
+          </p>
+        </div>
+      `;
+    }
+
+    lastTaskRows = rows;
+    lastTaskTop = top;
+    taskResultsSection.classList.remove('hidden');
+  }
+
+  // Score Tasks (Manual Click version)
+  const scoreTasksBtn = document.getElementById('scoreTasksBtn');
+  const taskIncompleteWarning = document.getElementById('taskIncompleteWarning');
+  const taskIncompleteWarningText = document.getElementById('taskIncompleteWarningText');
+  const taskResultsSection = document.getElementById('taskResultsSection');
+  const taskResultsTableBody = document.getElementById('taskResultsTableBody');
+  const taskSummaryBlock = document.getElementById('taskSummaryBlock');
+
+  scoreTasksBtn.addEventListener('click', () => {
+    processTaskScore(true);
+    // Auto-scroll only on manual button click
+    taskResultsSection.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Score Tasks (Quiet version)
+  function scoreTasksQuiet() {
+    processTaskScore(false);
+  }
+
+
+  // Shared Interest Scoring Logic
+  function processInterestScore(isManualClick) {
+    const wrappers = interestContainer.querySelectorAll('[data-item-index]');
+    const totals = {};
+    const counts = {};
+    interestCategories.forEach(cat => {
+      totals[cat.code] = 0;
+      counts[cat.code] = 0;
+    });
+
+    let unanswered = 0;
+    wrappers.forEach(w => {
+      const idx = w.dataset.itemIndex;
+      const catCode = w.dataset.categoryCode;
+      const name = 'interest-' + idx;
+      const selected = document.querySelector('input[name="' + name + '"]:checked');
+      if (selected) {
+        const value = parseInt(selected.value, 10);
+        totals[catCode] += value;
+        counts[catCode] += 1;
+      } else {
+        unanswered++;
+      }
+    });
+
+    if (isManualClick) {
+      if (unanswered > 0) {
+        interestIncompleteWarning.classList.remove('hidden');
+        interestIncompleteWarningText.textContent =
+          'Some items (' + unanswered + ') were left unanswered. The results are based only on the interests you rated.';
+      } else {
+        interestIncompleteWarning.classList.add('hidden');
+      }
+    } else { // Quiet mode
+      interestIncompleteWarning.classList.add('hidden');
+    }
+
+    const rows = [];
+    interestResultsTableBody.innerHTML = '';
+    interestCategories.forEach(cat => {
+      const answered = counts[cat.code];
+      const maxScore = 3 * cat.items.length;
+      if (answered === 0) {
+        rows.push({ cat, score: 0, maxScore, interpretation: 'Not enough responses to score this category' });
+      } else {
+        const score = totals[cat.code];
+        const interpretation = interpretInterestCategory(score, maxScore);
+        rows.push({ cat, score, maxScore, interpretation });
+      }
+    });
+
+    const sorted = rows.filter(r => r.score > 0).slice()
+      .sort((a, b) => (b.score / b.maxScore) - (a.score / a.maxScore));
+    const top = sorted.slice(0, 3);
+
+    rows.forEach(r => {
+      const tr = document.createElement('tr');
+      const badgeClass =
+        r.interpretation.startsWith('Strong') ? 'badge badge-success badge-sm' :
+        r.interpretation.startsWith('Possible') ? 'badge badge-info badge-sm' :
+        r.interpretation.startsWith('Lower') ? 'badge badge-warning badge-sm' :
+        'badge badge-ghost badge-sm';
+      tr.innerHTML = `
+        <td>
+          <div class="font-semibold text-xs">${r.cat.code}. ${r.cat.name}</div>
+          <div class="text-[0.65rem] text-base-content/70">${r.cat.description}</div>
+        </td>
+        <td>${r.score}</td>
+        <td>${r.maxScore}</td>
+        <td><span class="${badgeClass}">${r.interpretation}</span></td>
+      `;
+      interestResultsTableBody.appendChild(tr);
+    });
+
+    if (top.length > 0) {
+      const listItems = top.map(r =>
+        '<li><span class="font-semibold">' + r.cat.code + '. ' + r.cat.name +
+        '</span> – appears to match many of your interests.</li>'
+      ).join('');
+      interestSummaryBlock.innerHTML = `
+        <div>
+          <div class="font-semibold mb-1">Interest Areas & Reflection</div>
+          <p class="text-sm mb-2">
+            Your highest scoring categories may point to areas where you are most curious and engaged.
+            These can be helpful clues when you think about majors, electives, clubs, and future careers.
+          </p>
+          <ul class="list-disc list-inside text-sm mb-2">
+            ${listItems}
+          </ul>
+          <p class="text-sm">
+            Reflection prompt: Which interest areas would you like to explore further in college,
+            and how could they connect to potential career paths?
+          </p>
+        </div>
+      `;
+    } else {
+      interestSummaryBlock.innerHTML = `
+        <div>
+          <div class="font-semibold mb-1">Interest Areas & Reflection</div>
+          <p class="text-sm">
+            There were not enough responses to calculate a clear interest profile. Please rate more items and score again.
+          </p>
+        </div>
+      `;
+    }
+
+    lastInterestRows = rows;
+    lastInterestTop = top;
+    interestResultsSection.classList.remove('hidden');
+  }
+
+  // Score Interests (Manual Click version)
+  const scoreInterestsBtn = document.getElementById('scoreInterestsBtn');
+  const interestIncompleteWarning = document.getElementById('interestIncompleteWarning');
+  const interestIncompleteWarningText = document.getElementById('interestIncompleteWarningText');
+  const interestResultsSection = document.getElementById('interestResultsSection');
+  const interestResultsTableBody = document.getElementById('interestResultsTableBody');
+  const interestSummaryBlock = document.getElementById('interestSummaryBlock');
+
+  scoreInterestsBtn.addEventListener('click', () => {
+    processInterestScore(true);
+    // Auto-scroll only on manual button click
+    interestResultsSection.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Score Interests (Quiet version)
+  function scoreInterestsQuiet() {
+    processInterestScore(false);
+  }
+
+  // Collect responses
+  function getTaskResponses() {
+    const wrappers = taskContainer.querySelectorAll('[data-item-index]');
+    const responses = [];
+    wrappers.forEach(w => {
+      const idx = w.dataset.itemIndex;
+      const catCode = w.dataset.categoryCode;
+      const catName = w.dataset.categoryName;
+      const text = w.dataset.itemText;
+      const name = 'task-' + idx;
+      const selected = document.querySelector('input[name="' + name + '"]:checked');
+      let score = null;
+      let label = null;
+      if (selected) {
+        score = parseInt(selected.value, 10);
+        label = score === 3 ? 'Easy' : (score === 2 ? 'Moderate' : 'Challenging');
+      }
+      responses.push({
+        type: 'task',
+        index: Number(idx) + 1,
+        categoryCode: catCode,
+        categoryName: catName,
+        itemText: text,
+        responseScore: score,
+        responseLabel: label
+      });
+    });
+    return responses;
+  }
+
+  function getInterestResponses() {
+    const wrappers = interestContainer.querySelectorAll('[data-item-index]');
+    const responses = [];
+    wrappers.forEach(w => {
+      const idx = w.dataset.itemIndex;
+      const catCode = w.dataset.categoryCode;
+      const catName = w.dataset.categoryName;
+      const text = w.dataset.itemText;
+      const name = 'interest-' + idx;
+      const selected = document.querySelector('input[name="' + name + '"]:checked');
+      let score = null;
+      let label = null;
+      if (selected) {
+        score = parseInt(selected.value, 10);
+        label = score === 3 ? 'I enjoy this' : (score === 2 ? 'I might enjoy this' : 'Not for me');
+      }
+      responses.push({
+        type: 'interest',
+        index: Number(idx) + 1,
+        categoryCode: catCode,
+        categoryName: catName,
+        itemText: text,
+        responseScore: score,
+        responseLabel: label
+      });
+    });
+    return responses;
+  }
+
+  function getDomainResponses() {
+    const wrappers = domainsContainer.querySelectorAll('[data-index]');
+    const responses = [];
+    wrappers.forEach(w => {
+      const idx = w.dataset.index;
+      const nameBase = 'domain-' + idx;
+      const selected = document.querySelector('input[name="' + nameBase + '"]:checked');
+      let score = null;
+      let label = null;
+      if (selected) {
+        score = parseInt(selected.value, 10);
+        label = score === 3 ? 'Interested' : (score === 2 ? 'Contemplating' : 'Not Interested');
+      }
+      responses.push({
+        type: 'domain',
+        index: Number(idx) + 1,
+        domainName: w.dataset.name,
+        description: w.dataset.description,
+        responseScore: score,
+        responseLabel: label
+      });
+    });
+    return responses;
+  }
+
+  function getRoleResponses() {
+    const wrappers = rolesContainer.querySelectorAll('[data-index]');
+    const responses = [];
+    wrappers.forEach(w => {
+      const idx = w.dataset.index;
+      const nameBase = 'role-' + idx;
+      const selected = document.querySelector('input[name="' + nameBase + '"]:checked');
+      let score = null;
+      let label = null;
+      if (selected) {
+        score = parseInt(selected.value, 10);
+        label = score === 3 ? 'Interested' : (score === 2 ? 'Contemplating' : 'Not Interested');
+      }
+      responses.push({
+        type: 'role',
+        index: Number(idx) + 1,
+        roleName: w.dataset.name,
+        description: w.dataset.description,
+        responseScore: score,
+        responseLabel: label
+      });
+    });
+    return responses;
+  }
+
+  function getILSProfile() {
+    function ilsPair(sideName, scoreId) {
+      // NOTE: getILSProfile is currently built to read the HIDDEN export fields, 
+      // which are populated by scoreIls/scoreIlsQuiet, rather than the table data 
+      // or the original radio buttons (which don't store the score).
+      const side = document.getElementById(sideName.replace('ilsPair(', 'ilsExport_') + '_side')?.value || null;
+      const score = document.getElementById(scoreId)?.value || null;
+      return { side: side || null, score: score != null && score !== '' ? Number(score) : null };
+    }
+    
+    return {
+      activeReflective: ilsPair('ilsExport_AR', 'ilsExport_AR_score'),
+      sensingIntuitive: ilsPair('ilsExport_SI', 'ilsExport_SI_score'),
+      visualVerbal: ilsPair('ilsExport_VV', 'ilsExport_VV_score'),
+      sequentialGlobal: ilsPair('ilsExport_SG', 'ilsExport_SG_score')
+    };
+  }
+
+
+  function getHEXACOProfile() {
+    function num(id) {
+      const v = document.getElementById(id).value;
+      return v === '' ? null : Number(v);
+    }
+    return {
+      H: num('hexH'),
+      E: num('hexE'),
+      X: num('hexX'),
+      A: num('hexA'),
+      C: num('hexC'),
+      O: num('hexO'),
+      facets: {
+        H: {
+          sincerity: num('hexH_sincerity'),
+          fairness: num('hexH_fairness'),
+          greedAvoidance: num('hexH_greed'),
+          modesty: num('hexH_modesty')
+        },
+        E: {
+          fearfulness: num('hexE_fearfulness'),
+          anxiety: num('hexE_anxiety'),
+          dependence: num('hexE_dependence'),
+          sentimentality: num('hexE_sentimentality')
+        },
+        X: {
+          socialSelfEsteem: num('hexX_selfEsteem'),
+          socialBoldness: num('hexX_boldness'),
+          sociability: num('hexX_sociability'),
+          liveliness: num('hexX_liveliness')
+        },
+        A: {
+          forgiveness: num('hexA_forgiveness'),
+          gentleness: num('hexA_gentleness'),
+          flexibility: num('hexA_flexibility'),
+          patience: num('hexA_patience')
+        },
+        C: {
+          organization: num('hexC_organization'),
+          diligence: num('hexC_diligence'),
+          perfectionism: num('hexC_perfectionism'),
+          prudence: num('hexC_prudence')
+        },
+        O: {
+          aestheticAppreciation: num('hexO_aesthetic'),
+          inquisitiveness: num('hexO_inquisitive'),
+          creativity: num('hexO_creativity'),
+          unconventionality: num('hexO_unconventionality')
+        }
+      },
+      altruism: num('hexAltruism')
+    };
+  }
+
+  function downloadFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // Export JSON
+  document.getElementById('exportJsonBtn').addEventListener('click', () => {
+    const student = getStudentInfo();
+    const data = {
+      generatedAt: new Date().toISOString(),
+      student,
+      tasks: { responses: getTaskResponses(), categoryScores: lastTaskRows },
+      interests: { responses: getInterestResponses(), categoryScores: lastInterestRows },
+      engineeringDomains: getDomainResponses(),
+      engineeringRoles: getRoleResponses(),
+      ILS: getILSProfile(),
+      HEXACO: getHEXACOProfile()
+    };
+    downloadFile('student-inventories-all.json', JSON.stringify(data, null, 2), 'application/json');
+  });
+
+  // Export CSV
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    const student = getStudentInfo();
+    const rows = [];
+    rows.push(['section','itemType','index','categoryOrName','itemTextOrDescription','responseScore','responseLabel']);
+
+    function esc(str) {
+      return '"' + String(str).replace(/"/g, '""') + '"';
+    }
+
+    // student meta
+    if (student.name || student.pantherId) {
+      rows.push(['meta','student','','Name', esc(student.name || ''),'','']);
+      rows.push(['meta','student','','Panther ID', esc(student.pantherId || ''),'','']);
+    }
+
+    const tasks = getTaskResponses();
+    tasks.forEach(r => {
+      rows.push([
+        'tasks','task',r.index,
+        r.categoryCode + ': ' + r.categoryName,
+        esc(r.itemText),
+        r.responseScore != null ? r.responseScore : '',
+        r.responseLabel != null ? esc(r.responseLabel) : ''
+      ]);
+    });
+
+    const interests = getInterestResponses();
+    interests.forEach(r => {
+      rows.push([
+        'interests','interest',r.index,
+        r.categoryCode + ': ' + r.categoryName,
+        esc(r.itemText),
+        r.responseScore != null ? r.responseScore : '',
+        r.responseLabel != null ? esc(r.responseLabel) : ''
+      ]);
+    });
+
+    const domains = getDomainResponses();
+    domains.forEach(d => {
+      rows.push([
+        'engineeringDomains','domain',d.index,
+        d.domainName,
+        esc(d.description),
+        d.responseScore != null ? d.responseScore : '',
+        d.responseLabel != null ? esc(d.responseLabel) : ''
+      ]);
+    });
+
+    const roles = getRoleResponses();
+    roles.forEach(r => {
+      rows.push([
+        'engineeringRoles','role',r.index,
+        r.roleName,
+        esc(r.description),
+        r.responseScore != null ? r.responseScore : '',
+        r.responseLabel != null ? esc(r.responseLabel) : ''
+      ]);
+    });
+
+    const ils = getILSProfile();
+    function ilsRow(label, obj) {
+      const text = 'Side: ' + (obj.side || 'not recorded') + ', Score: ' + (obj.score != null ? obj.score : '');
+      rows.push(['ILS','profile','', label, esc(text), '', '']);
+    }
+    ilsRow('Active–Reflective', ils.activeReflective);
+    ilsRow('Sensing–Intuitive', ils.sensingIntuitive);
+    ilsRow('Visual–Verbal', ils.visualVerbal);
+    ilsRow('Sequential–Global', ils.sequentialGlobal);
+
+    const hex = getHEXACOProfile();
+    rows.push(['HEXACO','factor','', 'H', hex.H != null ? hex.H : '', '', '']);
+    rows.push(['HEXACO','factor','', 'E', hex.E != null ? hex.E : '', '', '']);
+    rows.push(['HEXACO','factor','', 'X', hex.X != null ? hex.X : '', '', '']);
+    rows.push(['HEXACO','factor','', 'A', hex.A != null ? hex.A : '', '', '']);
+    rows.push(['HEXACO','factor','', 'C', hex.C != null ? hex.C : '', '', '']);
+    rows.push(['HEXACO','factor','', 'O', hex.O != null ? hex.O : '', '', '']);
+    // facets
+    const f = hex.facets || {};
+    const Hf = f.H || {};
+    rows.push(['HEXACO','facet','', 'H – Sincerity', Hf.sincerity != null ? Hf.sincerity : '', '', '']);
+    rows.push(['HEXACO','facet','', 'H – Fairness', Hf.fairness != null ? Hf.fairness : '', '', '']);
+    rows.push(['HEXACO','facet','', 'H – Greed Avoidance', Hf.greedAvoidance != null ? Hf.greedAvoidance : '', '', '']);
+    rows.push(['HEXACO','facet','', 'H – Modesty', Hf.modesty != null ? Hf.modesty : '', '', '']);
+
+    const Ef = f.E || {};
+    rows.push(['HEXACO','facet','', 'E – Fearfulness', Ef.fearfulness != null ? Ef.fearfulness : '', '', '']);
+    rows.push(['HEXACO','facet','', 'E – Anxiety', Ef.anxiety != null ? Ef.anxiety : '', '', '']);
+    rows.push(['HEXACO','facet','', 'E – Dependence', Ef.dependence != null ? Ef.dependence : '', '', '']);
+    rows.push(['HEXACO','facet','', 'E – Sentimentality', Ef.sentimentality != null ? Ef.sentimentality : '', '', '']);
+
+    const Xf = f.X || {};
+    rows.push(['HEXACO','facet','', 'X – Social Self-Esteem', Xf.socialSelfEsteem != null ? Xf.socialSelfEsteem : '', '', '']);
+    rows.push(['HEXACO','facet','', 'X – Social Boldness', Xf.socialBoldness != null ? Xf.socialBoldness : '', '', '']);
+    rows.push(['HEXACO','facet','', 'X – Sociability', Xf.sociability != null ? Xf.sociability : '', '', '']);
+    rows.push(['HEXACO','facet','', 'X – Liveliness', Xf.liveliness != null ? Xf.liveliness : '', '', '']);
+
+    const Af = f.A || {};
+    rows.push(['HEXACO','facet','', 'A – Forgiveness', Af.forgiveness != null ? Af.forgiveness : '', '', '']);
+    rows.push(['HEXACO','facet','', 'A – Gentleness', Af.gentleness != null ? Af.gentleness : '', '', '']);
+    rows.push(['HEXACO','facet','', 'A – Flexibility', Af.flexibility != null ? Af.flexibility : '', '', '']);
+    rows.push(['HEXACO','facet','', 'A – Patience', Af.patience != null ? Af.patience : '', '', '']);
+
+    const Cf = f.C || {};
+    rows.push(['HEXACO','facet','', 'C – Organization', Cf.organization != null ? Cf.organization : '', '', '']);
+    rows.push(['HEXACO','facet','', 'C – Diligence', Cf.diligence != null ? Cf.diligence : '', '', '']);
+    rows.push(['HEXACO','facet','', 'C – Perfectionism', Cf.perfectionism != null ? Cf.perfectionism : '', '', '']);
+    rows.push(['HEXACO','facet','', 'C – Prudence', Cf.prudence != null ? Cf.prudence : '', '', '']);
+
+    const Of = f.O || {};
+    rows.push(['HEXACO','facet','', 'O – Aesthetic Appreciation', Of.aestheticAppreciation != null ? Of.aestheticAppreciation : '', '', '']);
+    rows.push(['HEXACO','facet','', 'O – Inquisitiveness', Of.inquisitiveness != null ? Of.inquisitiveness : '', '', '']);
+    rows.push(['HEXACO','facet','', 'O – Creativity', Of.creativity != null ? Of.creativity : '', '', '']);
+    rows.push(['HEXACO','facet','', 'O – Unconventionality', Of.unconventionality != null ? Of.unconventionality : '', '', '']);
+
+    rows.push(['HEXACO','facet','', 'Altruism', hex.altruism != null ? hex.altruism : '', '', '']);
+
+    const csv = rows.map(r => r.join(',')).join('\n');
+    downloadFile('student-inventories-all.csv', csv, 'text/csv');
+  });
+
+  // Printable summary
+  const printableSummary = document.getElementById('printableSummary');
+  const printableContent = document.getElementById('printableContent');
+  const printName = document.getElementById('printName');
+  const printPantherId = document.getElementById('printPantherId');
+  const printDate = document.getElementById('printDate');
+
+  document.getElementById('generateSummaryBtn').addEventListener('click', () => {
+    const student = getStudentInfo();
+    const now = new Date();
+    const dateStr = now.toLocaleDateString();
+
+    printName.textContent = student.name || '___________________________';
+    printPantherId.textContent = student.pantherId || '___________________________';
+    printDate.textContent = dateStr;
+
+    const tasksRows = lastTaskRows || [];
+    const interestsRows = lastInterestRows || [];
+    const taskTop = lastTaskTop || [];
+    const interestTop = lastInterestTop || [];
+    const domains = getDomainResponses();
+    const roles = getRoleResponses();
+    const ils = getILSProfile();
+    const hex = getHEXACOProfile();
+
+    const tasksTableRows = tasksRows.map(r => `
+      <tr>
+        <td>${r.cat.code}. ${r.cat.name}</td>
+        <td class="text-right">${r.score}</td>
+        <td class="text-right">${r.maxScore}</td>
+        <td>${r.interpretation}</td>
+      </tr>
+    `).join('');
+
+    const interestsTableRows = interestsRows.map(r => `
+      <tr>
+        <td>${r.cat.code}. ${r.cat.name}</td>
+        <td class="text-right">${r.score}</td>
+        <td class="text-right">${r.maxScore}</td>
+        <td>${r.interpretation}</td>
+      </tr>
+    `).join('');
+
+    const taskTopList = taskTop.map(r =>
+      `<li>${r.cat.code}. <span class="font-semibold">${r.cat.name}</span></li>`
+    ).join('');
+
+    const interestTopList = interestTop.map(r =>
+      `<li>${r.cat.code}. <span class="font-semibold">${r.cat.name}</span></li>`
+    ).join('');
+
+    const domainsRows = domains.map(d => {
+      // Use the value from the input fields if available, otherwise 'Not Interested'
+      const label = d.responseLabel || (d.responseScore ? (d.responseScore === 3 ? 'Interested' : (d.responseScore === 2 ? 'Contemplating' : 'Not Interested')) : '');
+      return `
+      <tr>
+        <td>${d.domainName}</td>
+        <td class="text-xs">${d.description}</td>
+        <td>${label || ''}</td>
+      </tr>
+    `;
+    }).join('');
+
+    const rolesRows = roles.map(r => {
+      // Use the value from the input fields if available, otherwise 'Not Interested'
+      const label = r.responseLabel || (r.responseScore ? (r.responseScore === 3 ? 'Interested' : (r.responseScore === 2 ? 'Contemplating' : 'Not Interested')) : '');
+      return `
+      <tr>
+        <td>${r.roleName}</td>
+        <td class="text-xs">${r.description}</td>
+        <td>${label || ''}</td>
+      </tr>
+    `;
+    }).join('');
+
+
+    function ilsDisplay(pair) {
+      if (!pair.side && pair.score == null) return 'not recorded';
+      const side = pair.side || 'Balanced';
+      const score = pair.score;
+      if (score == null) return side;
+      
+      let interp;
+      if (score === 0) interp = 'Fairly well balanced';
+      else if (score <= 3) interp = 'Fairly well balanced';
+      else if (score <= 7) interp = 'Moderate preference';
+      else interp = 'Strong preference';
+      
+      return `${side} (Score: ${score}, ${interp})`;
+    }
+
+    const f = hex.facets || {};
+    const Hf = f.H || {};
+    const Ef = f.E || {};
+    const Xf = f.X || {};
+    const Af = f.A || {};
+    const Cf = f.C || {};
+    const Of = f.O || {};
+
+    printableContent.innerHTML = `
+      <section>
+        <h2 class="text-lg font-semibold mb-1">Task Inventory Summary</h2>
+        <table class="w-full border border-base-300 border-collapse text-xs mb-2">
+          <thead>
+            <tr class="bg-base-200">
+              <th class="border px-2 py-1 text-left">Category</th>
+              <th class="border px-2 py-1 text-right">Score</th>
+              <th class="border px-2 py-1 text-right">Max</th>
+              <th class="border px-2 py-1 text-left">Interpretation</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tasksTableRows || '<tr><td class="border px-2 py-1" colspan="4">No task scores calculated yet.</td></tr>'}
+          </tbody>
+        </table>
+        <p class="font-semibold mb-1">Top Task Categories (if scored):</p>
+        <ul class="list-disc list-inside mb-3">
+          ${taskTopList || '<li>Score the task inventory to see your top categories.</li>'}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold mb-1">Hobbies & Interests Summary</h2>
+        <table class="w-full border border-base-300 border-collapse text-xs mb-2">
+          <thead>
+            <tr class="bg-base-200">
+              <th class="border px-2 py-1 text-left">Category</th>
+              <th class="border px-2 py-1 text-right">Score</th>
+              <th class="border px-2 py-1 text-right">Max</th>
+              <th class="border px-2 py-1 text-left">Interpretation</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${interestsTableRows || '<tr><td class="border px-2 py-1" colspan="4">No interest scores calculated yet.</td></tr>'}
+          </tbody>
+        </table>
+        <p class="font-semibold mb-1">Top Interest Categories (if scored):</p>
+        <ul class="list-disc list-inside mb-3">
+          ${interestTopList || '<li>Score the interests inventory to see your top categories.</li>'}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold mb-1">Engineering Domains & Majors</h2>
+        <table class="w-full border border-base-300 border-collapse text-xs mb-3">
+          <thead>
+            <tr class="bg-base-200">
+              <th class="border px-2 py-1 text-left">Domain</th>
+              <th class="border px-2 py-1 text-left">Description</th>
+              <th class="border px-2 py-1 text-left">Interest Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${domainsRows || '<tr><td class="border px-2 py-1" colspan="3">No domain responses recorded yet.</td></tr>'}
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold mb-1">Engineering Careers & Roles</h2>
+        <table class="w-full border border-base-300 border-collapse text-xs mb-3">
+          <thead>
+            <tr class="bg-base-200">
+              <th class="border px-2 py-1 text-left">Role</th>
+              <th class="border px-2 py-1 text-left">Description</th>
+              <th class="border px-2 py-1 text-left">Interest Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rolesRows || '<tr><td class="border px-2 py-1" colspan="3">No role responses recorded yet.</td></tr>'}
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold mb-1">ILS Profile</h2>
+        <ul class="list-disc list-inside mb-2">
+          <li>Active–Reflective: ${ilsDisplay(ils.activeReflective)}</li>
+          <li>Sensing–Intuitive: ${ilsDisplay(ils.sensingIntuitive)}</li>
+          <li>Visual–Verbal: ${ilsDisplay(ils.visualVerbal)}</li>
+          <li>Sequential–Global: ${ilsDisplay(ils.sequentialGlobal)}</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold mb-1">HEXACO Profile</h2>
+        <p class="mb-1 font-semibold">Main Factor Scores</p>
+        <ul class="list-disc list-inside mb-3">
+          <li>Honesty–Humility (H): ${hex.H != null ? hex.H : 'not recorded'}</li>
+          <li>Emotionality (E): ${hex.E != null ? hex.E : 'not recorded'}</li>
+          <li>eXtraversion (X): ${hex.X != null ? hex.X : 'not recorded'}</li>
+          <li>Agreeableness (A): ${hex.A != null ? hex.A : 'not recorded'}</li>
+          <li>Conscientiousness (C): ${hex.C != null ? hex.C : 'not recorded'}</li>
+          <li>Openness to Experience (O): ${hex.O != null ? hex.O : 'not recorded'}</li>
+          <li>Altruism: ${hex.altruism != null ? hex.altruism : 'not recorded'}</li>
+        </ul>
+
+        <p class="mb-1 font-semibold">Facet Scores</p>
+        <div class="grid md:grid-cols-2 gap-2 text-xs">
+          <div>
+            <p class="font-semibold mb-1">H – Honesty–Humility</p>
+            <ul class="list-disc list-inside">
+              <li>Sincerity: ${Hf.sincerity != null ? Hf.sincerity : 'n/a'}</li>
+              <li>Fairness: ${Hf.fairness != null ? Hf.fairness : 'n/a'}</li>
+              <li>Greed Avoidance: ${Hf.greedAvoidance != null ? Hf.greedAvoidance : 'n/a'}</li>
+              <li>Modesty: ${Hf.modesty != null ? Hf.modesty : 'n/a'}</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold mb-1">E – Emotionality</p>
+            <ul class="list-disc list-inside">
+              <li>Fearfulness: ${Ef.fearfulness != null ? Ef.fearfulness : 'n/a'}</li>
+              <li>Anxiety: ${Ef.anxiety != null ? Ef.anxiety : 'n/a'}</li>
+              <li>Dependence: ${Ef.dependence != null ? Ef.dependence : 'n/a'}</li>
+              <li>Sentimentality: ${Ef.sentimentality != null ? Ef.sentimentality : 'n/a'}</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold mb-1">X – eXtraversion</p>
+            <ul class="list-disc list-inside">
+              <li>Social Self-Esteem: ${Xf.socialSelfEsteem != null ? Xf.socialSelfEsteem : 'n/a'}</li>
+              <li>Social Boldness: ${Xf.socialBoldness != null ? Xf.socialBoldness : 'n/a'}</li>
+              <li>Sociability: ${Xf.sociability != null ? Xf.sociability : 'n/a'}</li>
+              <li>Liveliness: ${Xf.liveliness != null ? Xf.liveliness : 'n/a'}</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold mb-1">A – Agreeableness</p>
+            <ul class="list-disc list-inside">
+              <li>Forgiveness: ${Af.forgiveness != null ? Af.forgiveness : 'n/a'}</li>
+              <li>Gentleness: ${Af.gentleness != null ? Af.gentleness : 'n/a'}</li>
+              <li>Flexibility: ${Af.flexibility != null ? Af.flexibility : 'n/a'}</li>
+              <li>Patience: ${Af.patience != null ? Af.patience : 'n/a'}</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold mb-1">C – Conscientiousness</p>
+            <ul class="list-disc list-inside">
+              <li>Organization: ${Cf.organization != null ? Cf.organization : 'n/a'}</li>
+              <li>Diligence: ${Cf.diligence != null ? Cf.diligence : 'n/a'}</li>
+              <li>Perfectionism: ${Cf.perfectionism != null ? Cf.perfectionism : 'n/a'}</li>
+              <li>Prudence: ${Cf.prudence != null ? Cf.prudence : 'n/a'}</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold mb-1">O – Openness to Experience</p>
+            <ul class="list-disc list-inside">
+              <li>Aesthetic Appreciation: ${Of.aestheticAppreciation != null ? Of.aestheticAppreciation : 'n/a'}</li>
+              <li>Inquisitiveness: ${Of.inquisitiveness != null ? Of.inquisitiveness : 'n/a'}</li>
+              <li>Creativity: ${Of.creativity != null ? Of.creativity : 'n/a'}</li>
+              <li>Unconventionality: ${Of.unconventionality != null ? Of.unconventionality : 'n/a'}</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold mb-1">Overall Reflection</h2>
+        <p class="mb-1">
+          Use the space below to connect your task strengths, interest areas, and profiles with possible majors and careers.
+        </p>
+        <p class="mb-1"><span class="font-semibold">1.</span> What types of tasks do you feel most confident about?</p>
+        <div class="border border-base-300 rounded-md h-16 mb-2"></div>
+        <p class="mb-1"><span class="font-semibold">2.</span> Which interest areas & domains stand out the most for you?</p>
+        <div class="border border-base-300 rounded-md h-16 mb-2"></div>
+        <p class="mb-1"><span class="font-semibold">3.</span> Based on your results, list one or two majors or career paths you might want to learn more about.</p>
+        <div class="border border-base-300 rounded-md h-16 mb-2"></div>
+      </section>
+    `;
+
+    // Only show the printable summary section, do not scroll (original instruction was to remove auto-scroll)
+    printableSummary.style.display = 'block';
+  });
+
+  // Submit via email
+  document.getElementById('submitEmailBtn').addEventListener('click', () => {
+  const student = getStudentInfo();
+
+  // Run quiet scoring before gathering final data for email
+  // This ensures the ILS/HEXACO hidden export fields are populated if they haven't been scored manually.
+  scoreTasksQuiet();
+  scoreInterestsQuiet();
+  scoreIlsQuiet();
+  scoreHexacoQuiet();
+
+  const tasksRows = lastTaskRows || [];
+  const taskTop = lastTaskTop || [];
+  const interestsRows = lastInterestRows || [];
+  const interestTop = lastInterestTop || [];
+  const domains = getDomainResponses();
+  const roles = getRoleResponses();
+  const ils = getILSProfile();
+  const hex = getHEXACOProfile();
+
+  // --- Helpers to keep the summary compact but meaningful ---
+
+  function summarizeTop(label, topArr) {
+    if (!topArr.length) return label + ': not scored.\n';
+    const lines = topArr.map(r =>
+      `- ${r.cat.code} ${r.cat.name}: ${r.score}/${r.maxScore} (${r.interpretation})`
+    ).join('\n');
+    return `${label} (top categories):\n${lines}\n`;
+  }
+
+  function summarizeIlsPair(name, pair) {
+    if (!pair || (!pair.side && pair.score == null)) return `${name}: not recorded`;
+    const side = pair.side || 'Balanced';
+    const s = pair.score;
+
+    let strength;
+    if (s == null) strength = 'n/a';
+    else if (s === 0) strength = 'fairly well balanced';
+    else if (s <= 3) strength = 'fairly well balanced';
+    else if (s <= 7) strength = 'moderate preference';
+    else strength = 'strong preference';
+
+    return `${name}: ${side} (${s != null ? s : 'n/a'}, ${strength})`;
+  }
+
+  // --- HEXACO main + subscores (facets + altruism) ---
+
+  function summarizeHexacoMainAndFacets(h) {
+    if (!h) return 'HEXACO: not recorded.';
+
+    const lines = [];
+
+    // Main factors
+    lines.push('Main factor scores (range 1-5):');
+    lines.push(
+      `- H (Honesty–Humility): ${h.H ?? 'n/a'}`,
+      `- E (Emotionality): ${h.E ?? 'n/a'}`,
+      `- X (Extraversion): ${h.X ?? 'n/a'}`,
+      `- A (Agreeableness): ${h.A ?? 'n/a'}`,
+      `- C (Conscientiousness): ${h.C ?? 'n/a'}`,
+      `- O (Openness): ${h.O ?? 'n/a'}`
+    );
+
+    const facets = h.facets || {};
+    const H = facets.H || {};
+    const E = facets.E || {};
+    const X = facets.X || {};
+    const A = facets.A || {};
+    const C = facets.C || {};
+    const O = facets.O || {};
+
+    function facetLine(label, val) {
+      return `- ${label}: ${val ?? 'n/a'}`;
+    }
+
+    lines.push('');
+    lines.push('Facet scores (range 1-5):');
+    lines.push('H – Honesty–Humility:');
+    lines.push(
+      facetLine('Sincerity', H.sincerity),
+      facetLine('Fairness', H.fairness),
+      facetLine('Greed Avoidance', H.greedAvoidance),
+      facetLine('Modesty', H.modesty)
+    );
+
+    lines.push('');
+    lines.push('E – Emotionality:');
+    lines.push(
+      facetLine('Fearfulness', E.fearfulness),
+      facetLine('Anxiety', E.anxiety),
+      facetLine('Dependence', E.dependence),
+      facetLine('Sentimentality', E.sentimentality)
+    );
+
+    lines.push('');
+    lines.push('X – Extraversion:');
+    lines.push(
+      facetLine('Social Self-Esteem', X.socialSelfEsteem),
+      facetLine('Social Boldness', X.socialBoldness),
+      facetLine('Sociability', X.sociability),
+      facetLine('Liveliness', X.liveliness)
+    );
+
+    lines.push('');
+    lines.push('A – Agreeableness:');
+    lines.push(
+      facetLine('Forgiveness', A.forgiveness),
+      facetLine('Gentleness', A.gentleness),
+      facetLine('Flexibility', A.flexibility),
+      facetLine('Patience', A.patience)
+    );
+
+    lines.push('');
+    lines.push('C – Conscientiousness:');
+    lines.push(
+      facetLine('Organization', C.organization),
+      facetLine('Diligence', C.diligence),
+      facetLine('Perfectionism', C.perfectionism),
+      facetLine('Prudence', C.prudence)
+    );
+
+    lines.push('');
+    lines.push('O – Openness to Experience:');
+    lines.push(
+      facetLine('Aesthetic Appreciation', O.aestheticAppreciation),
+      facetLine('Inquisitiveness', O.inquisitiveness),
+      facetLine('Creativity', O.creativity),
+      facetLine('Unconventionality', O.unconventionality)
+    );
+
+    lines.push('');
+    lines.push(`Altruism (interstitial facet): ${h.altruism ?? 'n/a'}`);
+
+    return lines.join('\n');
+  }
+
+  // --- Domains/Roles: explicitly list both Interested and Contemplating ---
+
+  function summarizeInterestList(label, list, maxItems = 5) {
+    const interested = list.filter(x => x.responseLabel === 'Interested');
+    const contemplating = list.filter(x => x.responseLabel === 'Contemplating');
+    const notInterested = list.filter(x => x.responseLabel === 'Not Interested');
+
+    const nameKey = label.includes('Domains') ? 'domainName' : 'roleName';
+
+    const interestedNames = interested
+      .slice(0, maxItems)
+      .map(x => x[nameKey])
+      .filter(Boolean);
+
+    const contemplatingNames = contemplating
+      .slice(0, maxItems)
+      .map(x => x[nameKey])
+      .filter(Boolean);
+
+    let text = label + ':\n';
+
+    text += `- Interested: ${interested.length}`;
+    if (interestedNames.length) {
+      text += ` (e.g., ${interestedNames.join(', ')})`;
+    }
+    text += '\n';
+
+    text += `- Contemplating: ${contemplating.length}`;
+    if (contemplatingNames.length) {
+      text += ` (e.g., ${contemplatingNames.join(', ')})`;
+    }
+    text += '\n';
+
+    text += `- Not Interested: ${notInterested.length}\n`;
+
+    return text;
+  }
+
+  // --- Build ILS + HEXACO text blocks ---
+
+  const ilsLines = [
+    summarizeIlsPair('Active–Reflective', ils.activeReflective),
+    summarizeIlsPair('Sensing–Intuitive', ils.sensingIntuitive),
+    summarizeIlsPair('Visual–Verbal', ils.visualVerbal),
+    summarizeIlsPair('Sequential–Global', ils.sequentialGlobal)
+  ].join('\n');
+
+  const hexLines = summarizeHexacoMainAndFacets(hex);
+
+  // --- Overall summary text for the email body ---
+
+  const summary =
+    'TASK INVENTORY\n' +
+    summarizeTop('Tasks', taskTop) + '\n' +
+    'INTEREST INVENTORY\n' +
+    summarizeTop('Interests', interestTop) + '\n' +
+    'ENGINEERING PROFILES\n' +
+    summarizeInterestList('Engineering Domains', domains) + '\n' +
+    summarizeInterestList('Engineering Roles', roles) + '\n' +
+    'ILS PROFILE\n' + ilsLines + '\n\n' +
+    'HEXACO PROFILE\n' + hexLines;
+
+  const subject = encodeURIComponent('Student Task, Interest & Profile Inventories');
+  const header =
+    'Student Name: ' + (student.name || '[not provided]') + '\n' +
+    'Panther ID: ' + (student.pantherId || '[not provided]') + '\n' +
+    'Date: ' + new Date().toLocaleDateString() + '\n\n';
+
+  const bodyText =
+    'Dear Instructor,\n\n' +
+    'Here is my summary from the Task, Interest & Profile Inventories tool:\n\n' +
+    '------------------\n' +
+    header +
+    '------------------\n\n' +
+    summary +
+    '\n\n------------------\n' +
+    'This summary is based on the data available in the tool at the time of submission.\n' +
+    'Sincerely,\n' + (student.name || '[Your Name Here]');
+
+  const body = encodeURIComponent(bodyText);
+  const mailtoLink = 'mailto:krothschild@gsu.edu?subject=' + subject + '&body=' + body;
+  window.location.href = mailtoLink;
+});
+
+
+  // Ensure default tab
+  setActiveTab('tabTasks');
+});
+</script>
+</body>
+</html>
